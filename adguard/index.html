@@ -1,0 +1,688 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rot68YvigDQsUKLsKstObPtAliHi2E1vLNcbgQmNauM='; style-src 'unsafe-inline'; connect-src https://cdn.jsdelivr.net/npm/@filteringdev/crackle@latest/dist/crackle.user.js https://cdn.jsdelivr.net/npm/@filteringdev/namulink@latest/dist/NamuLink.user.js https://cdn.jsdelivr.net/npm/@filteringdev/tinyshield@latest/dist/grouped/ https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-AdGuard.txt https://cdn.jsdelivr.net/npm/@filteringdev/filterslists-ko@latest/dist/filterslist-AdGuard.txt https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-DNS.txt; form-action 'none'; base-uri 'none'">
+<title>치지직 웹 설정 · AdGuard</title><style>:root{color-scheme:light;--text:#102c36;--sub:#425d68;--line:#d9e5e7;--pale:#eff6f6;--b:#006956;--brand:#036c56;--bg:#f0f5f5;--card:#fff;--mint:#deF6ed}
+*{box-sizing:border-box}body{margin:0;font:15px/1.67 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;background:var(--bg);color:var(--sub);word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.015em}
+html{scroll-padding-top:16px}h1,h2,h3,p{margin:0}h1,h2,h3,summary,b,strong{color:var(--text)}h1,h2,h3{line-height:1.35;letter-spacing:-.04em}a{color:var(--b);font-weight:670;text-decoration-thickness:1px;text-underline-offset:4px}button,select,input{font:inherit;accent-color:var(--brand);max-width:100%}button,a,summary,select,label{cursor:pointer;touch-action:manipulation}
+button{color:var(--b);font-weight:680;background:none;padding:0;border:0}button:disabled{opacity:.48;cursor:default}a:focus-visible,summary:focus-visible,select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #da9224;outline-offset:4px}button:hover,a:hover{text-decoration:underline}
+.wrap{max-width:1056px;padding-inline:24px;margin-inline:auto}header{background:#102d36;color:#eafff8;overflow:hidden;position:relative}.hero{position:relative;isolation:isolate;padding-top:23px;padding-bottom:76px}.mast,.head,.row,.tools,.switch,.split,.checkline,.tabs a,.mark,.platform,.helphead{display:flex;align-items:center;gap:12px}.mast,.head,.row,.tools,.switch,.split,.checkline,.helphead{justify-content:space-between}
+.mark{gap:9px;color:#bef2df;font-size:13px;letter-spacing:.08em;font-weight:740}.mark svg{width:24px;height:24px}.mast time{font-size:12px;letter-spacing:.05em;color:#b1d1da}h1{color:white;font-size:clamp(27px,4vw,39px);margin:23px 0 8px}.hero p{color:#c9e4e6;font-size:16px;max-width:700px}.art{position:absolute;z-index:-1;right:-18px;top:0;width:318px;height:230px;opacity:.85;pointer-events:none}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:var(--card);border:1px solid var(--line);border-radius:19px;box-shadow:0 8px 27px #1436420e;position:relative;margin-top:-45px;padding:7px}.tabs a{min-width:0;border-radius:13px;justify-content:center;gap:14px;text-decoration:none;color:var(--sub);font-size:16px;line-height:1.25;padding:15px 6px}.tabs small{display:block;font-size:12px;font-weight:530;letter-spacing:0;margin-top:4px}.tabs svg{width:28px;height:28px}.tabs a:hover{background:var(--pale)}.tabs a[aria-selected=true]{background:var(--mint);color:#075c4c;box-shadow:inset 0 0 0 1.5px #37aa8f}
+article{margin:20px 0}.cols{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:18px;align-items:start}.card,.drawer{min-width:0;background:var(--card);border-radius:18px;border:1px solid var(--line);box-shadow:0 4px 12px #122f3b03}.card{padding:25px 26px}.k{font-weight:760;color:var(--b);letter-spacing:.11em;font-size:11px;margin-bottom:6px}.card h2{font-size:23px}.card h3{font-size:17px;margin:16px 0 7px}.badge{border-radius:20px;padding:3px 10px;background:var(--pale);color:var(--sub);font-size:12px;white-space:nowrap;font-weight:630}
+.select{display:block;color:var(--sub);font-size:13px;font-weight:680;margin:17px 0 10px}.select select,select{display:block;width:100%;background:var(--card);color:var(--text);font-size:16px;font-weight:630;border-radius:10px;padding:10px 32px 10px 10px;border:1px solid #acbec4;margin-top:5px}
+.specs{margin:15px 0 13px;display:grid;grid-template-columns:86px 1fr;gap:7px 12px;font-size:14px;line-height:1.6}.specs dt{font-weight:540;color:var(--sub)}.specs dd{margin:0;color:var(--text);font-weight:660}
+.switch{border-top:1px solid var(--line);padding:14px 0 0;margin:12px 0 0;font-weight:690;color:var(--text)}.switch input{appearance:none;-webkit-appearance:none;margin:0;border:0;background:#809199;border-radius:30px;width:44px;height:26px;cursor:pointer;flex:none}.switch input:before{content:"";background:white;display:block;border-radius:50%;width:20px;height:20px;margin:3px;transition:transform .15s}.switch input:checked{background:var(--brand)}.switch input:checked:before{transform:translateX(18px)}
+.primary,.soft,.copy,.btn{display:inline-flex;justify-content:center;align-items:center;text-align:center;line-height:1.45;gap:10px;border-radius:11px;font-weight:710;font-size:15px;padding:12px 16px;text-decoration:none}.primary,.soft{width:100%;min-height:49px}.primary{color:#fff;background:#006b56;margin-top:15px}.primary:hover,.soft:hover,.copy:hover,.btn:hover{text-decoration:none;box-shadow:inset 0 0 0 2px #0e9d82}.primary:hover{background:#005749}.soft,.btn,.copy{background:var(--pale);color:var(--b);border:1px solid var(--line)}.btn{padding:9px 12px;font-size:14px}.soft{margin-top:9px}.primary svg,.soft svg{width:18px;height:18px;flex:none}.tools{flex-wrap:wrap;gap:5px 16px;margin-top:12px;font-size:13px}.fine,footer{font-size:13px;line-height:1.65}.fine{margin-top:9px}.notice,.danger,.ok{padding:12px 14px;margin-top:13px;border-radius:10px;font-size:13.5px;line-height:1.65}.notice{background:var(--pale)}.danger{background:#fff4dd;color:#704613}.danger b{color:#724915}.ok{color:#075c4c;background:#ddf6ed}.actionbox{border-top:1px solid var(--line);margin-top:17px;padding-top:4px}.actionbox p{margin:8px 0}.actionbox .fine{font-size:13px}.row{flex-wrap:wrap;margin:9px 0;padding:12px 13px;background:var(--pale);border-radius:11px;gap:7px}.row>div{min-width:0;flex:1 1 190px}.row b{font-size:13px}.copy{font-size:13px;background:var(--card);min-height:38px;padding:6px 11px;flex:none}code{display:block;word-break:break-all;font:12px/1.55 ui-monospace,Menlo,Consolas,monospace;letter-spacing:0;margin:3px 0;color:var(--text);user-select:all}
+progress{display:block;width:100%;height:6px;border-radius:8px;appearance:none;border:none;background:var(--line);margin:15px 0 11px}progress::-webkit-progress-bar{background:var(--line);border-radius:8px}progress::-webkit-progress-value{background:#16846e;border-radius:8px}progress::-moz-progress-bar{background:#16846e;border-radius:8px}.count{font-size:14px;letter-spacing:.02em;color:var(--b);font-variant-numeric:tabular-nums}.task{padding:13px 0;border-bottom:1px solid var(--line)}.task label,.check{display:flex;align-items:flex-start;gap:10px;font-weight:680;color:var(--text)}.task label{font-size:15px}.task input,.check input{flex:none;width:18px;height:18px;margin:3px 0 0}.task input:checked+span{color:var(--b)}.task .body{font-size:13.5px;margin:4px 0 0 28px}.task p+p{margin-top:7px}.task .row{background:none;padding:0;margin:8px 0 0}.task .row b{display:none}.task .row>div{flex-basis:165px}.task .row code{background:var(--pale);padding:8px;border-radius:7px;font-size:12px}.task .copy{min-height:35px}.end{padding:10px 0 0}.subtle{color:var(--sub);font-weight:560}.check{margin:12px 0;font-size:14px}
+details{margin:12px 0 2px}summary{font-size:14px;list-style:none;line-height:1.55;font-weight:695;display:flex;align-items:center;justify-content:space-between;gap:8px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:19px;font-weight:500;color:var(--b);line-height:1}details[open]>summary::after{content:"−"}details p,details ul,details ol{margin:9px 0;font-size:14px}details li+li{margin-top:7px}ul,ol{padding-left:21px}.drawer>details{padding:17px 24px;margin:0}.drawer>details+details{border-top:1px solid var(--line)}.drawer>details>summary{font-size:16px}.drawer>details[open]{padding-bottom:24px}.drawer>details[open]>summary{margin-bottom:14px}.drawer>details>summary small{color:var(--sub);font-size:12px;font-weight:500;padding-left:7px}.drawer .actions,.sources{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px;font-size:13px}.file{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--pale);border-radius:12px;padding:15px;font-weight:665;color:var(--text)}.file input{font-size:14px;min-width:0}.drawer .primary{width:auto;padding-inline:22px}input::file-selector-button{padding:7px 11px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--b);font-weight:650;cursor:pointer}
+footer{margin:19px 0 32px;font-size:12px;text-align:center}.message{position:fixed;z-index:10;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:91%;background:#112e37;color:white;padding:12px 20px;border-radius:12px;border:1px solid #476670;box-shadow:0 9px 34px #112e3740;font-size:14px;font-weight:590}.scriptable{display:none}.ready .scriptable{display:block}[hidden]{display:none!important}
+@media(max-width:820px){.wrap{padding-inline:17px}.cols{grid-template-columns:1fr;gap:14px}.hero{padding-bottom:68px}.art{opacity:.3}.card{padding:23px}.drawer>details{padding:17px 21px}.drawer>details>summary small{display:none}}
+@media(max-width:540px){body{font-size:14px}.wrap{padding-inline:13px}.hero{padding:19px 17px 62px}.hero p{font-size:14px}.mast time{font-size:11px}.mark{font-size:12px}.art{display:none}h1{font-size:27px;margin:17px 0 6px}.tabs{border-radius:15px;padding:5px;gap:4px;margin-top:-43px}.tabs a{padding:10px 3px;font-size:14px;flex-direction:column;gap:6px;border-radius:11px;text-align:center}.tabs svg{width:21px;height:21px}.tabs small{margin-top:2px;font-size:11px}.card{padding:19px 17px}.card h2{font-size:21px}.k{font-size:10.5px}.specs{grid-template-columns:69px 1fr;gap:7px 8px;font-size:13.5px}article{margin:13px 0}.badge{font-size:11px}.drawer>details{padding:15px 17px}.drawer>details>summary{font-size:15px}.drawer .primary{width:100%}.tools{font-size:13px}.file{display:block}.file input{display:block;margin-top:9px}.row{padding:10px}.task .body{margin-left:27px}.task .row>div{flex-basis:150px}.primary,.soft{font-size:15px;padding:12px}.message{bottom:20px}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e1d24;--card:#162d35;--line:#35515a;--pale:#203a44;--mint:#1c443e;--b:#83e1c7;--sub:#b8d0d6;--text:#effaf9;--brand:#188b74}header{background:#0d242b}.tabs a[aria-selected=true]{color:#bcf9e8}.danger,.danger b{background:#44351f;color:#ffe2ad}.ok{background:#163f39;color:#b9f7df}.select select{border-color:#51707a}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{header,.card,.drawer,body{background:white;color:#243e47;box-shadow:none}.hero{padding-bottom:10px}.art,button,.tabs,.switch,.message,.scriptable,.needs{display:none!important}.hero h1,.hero p,.mark,.mast time{color:#192d32}.cols{display:block}.card{margin-bottom:14px}section,.task,.row{break-inside:avoid}.primary,.soft{color:#075e4e;border-color:#abc;background:white}}
+
+.opt{padding:11px 14px;background:var(--pale);border-radius:12px;margin:0 0 15px}
+.opt .fine{margin:5px 0 9px}.opt .check{font-size:14px}
+.search{display:flex;gap:7px;margin:4px 0 10px;align-items:stretch}
+.search input{min-width:0;flex:1;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font-size:16px}
+.search button{flex:none;border:1px solid var(--b);background:var(--card);padding:8px 12px}
+#ios-cr{white-space:pre-wrap;line-height:1.65}.file input{width:100%;max-width:100%}.specs dd,.row code,.actionbox,.drawer p{overflow-wrap:anywhere}
+
+.rescue{margin:14px 0 18px;border-radius:15px;background:var(--pale);padding:16px;border:1px solid var(--line)}
+.rescue-top{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.rescue-top h3,.begin{font-size:17px;margin:0}.rescue-top span{color:var(--b);font-size:12px;font-weight:700}
+.rescue .fine{font-size:13.5px;line-height:1.6;margin:8px 0}
+.rescue details{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.rescue .pair{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rescue .pair .btn{min-height:44px;flex:1 1 150px;line-height:1.4;font-size:14px}
+.rescue .btn,.rescue .copy,.rescue .row,.rescue .notice,.rescue .file{background:var(--card)}
+.rescue .subscribe{background:#006b56;color:white;border-color:#006b56}
+.rescue .notice,.rescue .danger{white-space:pre-line;overflow-wrap:anywhere;font-size:13px}
+.rules{width:100%;margin:10px 0 0;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font:16px/1.5 sans-serif;resize:vertical}
+.rescue button:focus-visible,.rescue a:focus-visible,.rules:focus-visible{outline:3px solid #009e83;outline-offset:2px}
+.begin{margin-bottom:12px}.rescue code{user-select:all;overflow-wrap:anywhere}
+@media(max-width:480px){.rescue{padding:13px}.rescue .pair .btn{flex:1 1 100%}}
+.kei-nav,.kei-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+.kei-nav{padding-block:7px;font-size:14px}.kei-nav a:last-child{margin-left:auto}
+.kei-resources{margin-top:18px}.kei-resources h2{margin-bottom:9px}
+.kei-links{margin-top:8px}.kei-links a{background:var(--pale);border-radius:9px;padding:10px 12px}
+.kei-nav a,.kei-links a,.kei-file{display:inline-block;min-width:44px;min-height:44px;max-width:100%;padding-block:10px;overflow-wrap:anywhere;vertical-align:middle}
+.kei-nav a:focus-visible,.kei-links a:focus-visible,.kei-file:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+@media(max-width:540px){.kei-nav span{order:1;width:100%}.kei-links a{width:100%}}
+</style><noscript><style>.js,.needs,.copy,.tabs,#builder{display:none!important}.hero{padding-bottom:24px}</style></noscript></head>
+<body>
+<nav class="wrap kei-nav" aria-label="미러 탐색">
+  <a href="/">← 미러 홈 / <span lang="en">Mirror home</span></a>
+  <span lang="en">Setup tool in Korean only.</span>
+  <a href="#downloads">관련 자료</a>
+</nav>
+<header><div class="wrap hero"><div class="mast"><div class="mark"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 2 3.5 5v6c0 5.1 4.1 9 8.5 11 4.4-2 8.5-5.9 8.5-11V5zM8.5 12l2.4 2.6 4.9-5.4"/></svg>CHZZK　/　WEB</div><time datetime="2026-12-18">2026.12.18</time></div>
+<h1>치지직 광고 차단 설정</h1><p>기존 필터를 먼저 점검하세요. 웹과 DNS는 AdGuard가 맡고 iPhone에서만 wBlock Scripts를 씁니다.</p><svg aria-hidden="true" class="art" viewBox="0 0 310 230" fill="none"><g stroke="#70dab5" stroke-width="1.3"><circle cx="150" cy="116" r="112" opacity=".12"/><circle cx="150" cy="116" r="84" opacity=".22"/><circle cx="150" cy="116" r="63" opacity=".28"/><path d="M39 116h40l10-14 10 36 14-57 11 39 14-10 11 5 19-26 9 42 10-16h83" opacity=".56"/></g><path d="M151 61l45 17v33q0 33-45 58-45-25-45-58V78z" fill="#153f45" stroke="#8beed1" stroke-width="2"/><path d="M140 91v40l32-20z" fill="#95fbd5"/><g fill="#94eccd"><circle cx="67" cy="103" r="4"/><circle cx="221" cy="71" r="4"/><circle cx="240" cy="115" r="3"/></g></svg></div></header>
+<main class="wrap" id="profiles"><nav class="tabs" role="tablist" aria-label="사용할 기기와 브라우저"><a role="tab" href="#mac" id="tab-mac" data-device="mac" aria-controls="mac" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10M2 13.5h20"/></svg><span>macOS<small>Safari</small></span></a><a role="tab" href="#win" id="tab-win" data-device="win" aria-controls="win" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M6 21h12M2 8h20"/><path d="M6 5.5h.1m2.9 0h.1"/></svg><span>Windows<small>Firefox</small></span></a><a role="tab" href="#ios" id="tab-ios" data-device="ios" aria-controls="ios" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 5h4m-3 14h2"/></svg><span>iOS<small>Safari</small></span></a></nav>
+<noscript><p class="danger">현재 미리보기에서는 앱별 바로가기만 사용할 수 있습니다. 설치한 브라우저에서 파일을 열면 옵션 변경, 복사, JSON 생성 기능이 활성화됩니다. iPhone은 동봉한 텍스트를 이용할 수 있습니다.</p><p><a href="https://reports.adguard.com/ko/settings/import.html?scheme_version=4&amp;product_type=win&amp;product_version=8.0.5&amp;regular_filters=2,3&amp;adblocking.enabled=1&amp;dns.enabled=1&amp;dns.regular_filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.dpi=0&amp;dns.filters_enabled=1" target="_blank" class=""  rel="noreferrer noopener">Windows · DPI 없이 가져오기</a>　<a href="adguard-pro://apply_settings?json=%7B%22version%22%3A1%2C%22cb_filter_default%22%3A%5B%7B%22id%22%3A2%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A3%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A11%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A227%2C%22enable%22%3Afalse%7D%2C%7B%22id%22%3A244%2C%22enable%22%3Afalse%7D%5D%2C%22cb_filter_default_override%22%3Afalse%2C%22cb_filter_custom%22%3A%5B%7B%22name%22%3A%22filterslists-KO%20standard%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%22%7D%5D%2C%22cb_filter_custom_override%22%3Afalse%2C%22dns_server_id%22%3A30%2C%22dns_filter_list%22%3A%5B%7B%22name%22%3A%22AdGuard%20DNS%20filter%22%2C%22url%22%3A%22https%3A%2F%2Ffilters.adtidy.org%2Fdns%2Ffilter_1_ios.txt%22%7D%2C%7B%22name%22%3A%22List-KR%20DNS%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%22%7D%5D%2C%22dns_filter_list_override%22%3Afalse%7D"  class=""  rel="noreferrer noopener">iOS · 별도 AdGuard Pro</a></p></noscript>
+<article data-pane="mac" role="tabpanel" aria-labelledby="tab-mac" id="mac"><a hidden id="mac-route-basic-on" href="adguard:import_user_configuration?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.enabled=true&amp;stealth.dpi=true&amp;dns.filters_enabled=true" data-preview="https://reports.adguard.com/ko/settings/import.html?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.enabled=true&amp;stealth.dpi=true&amp;dns.filters_enabled=true">basic on</a><a hidden id="mac-route-basic-off" href="adguard:import_user_configuration?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.dpi=false&amp;dns.filters_enabled=true" data-preview="https://reports.adguard.com/ko/settings/import.html?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.dpi=false&amp;dns.filters_enabled=true">basic off</a><a hidden id="mac-route-native-on" href="adguard:import_user_configuration?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=filterslists-KO%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;extensions.enabled=true&amp;extensions=Crackle%20%28script%3B%20url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Fcrackle%40latest%2Fdist%2Fcrackle.user.js%29&amp;stealth.enabled=true&amp;stealth.dpi=true&amp;dns.filters_enabled=true" data-preview="https://reports.adguard.com/ko/settings/import.html?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=filterslists-KO%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;extensions.enabled=true&amp;extensions=Crackle%20%28script%3B%20url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Fcrackle%40latest%2Fdist%2Fcrackle.user.js%29&amp;stealth.enabled=true&amp;stealth.dpi=true&amp;dns.filters_enabled=true">native on</a><a hidden id="mac-route-native-off" href="adguard:import_user_configuration?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=filterslists-KO%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;extensions.enabled=true&amp;extensions=Crackle%20%28script%3B%20url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Fcrackle%40latest%2Fdist%2Fcrackle.user.js%29&amp;stealth.dpi=false&amp;dns.filters_enabled=true" data-preview="https://reports.adguard.com/ko/settings/import.html?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=filterslists-KO%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;extensions.enabled=true&amp;extensions=Crackle%20%28script%3B%20url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Fcrackle%40latest%2Fdist%2Fcrackle.user.js%29&amp;stealth.dpi=false&amp;dns.filters_enabled=true">native off</a><div class="cols">
+ <section class="card"><div class="k">01　/　필터 확인 및 설치</div><div class="head"><h2>Mac용 AdGuard</h2><span class="badge">Safari</span></div>
+ <label class="select js">치지직 광고 차단 방식<select id="mac-mode" autocomplete="off"><option value="basic">List-KR · 치지직 기본</option><option value="native">KO 표준판 + Crackle · AdGuard 내장</option></select></label><dl class="specs"><dt>웹 필터</dt><dd id="mac-web">베이스 · 추적 보호 · List-KR</dd><dt>스크립트</dt><dd id="mac-script">별도 스크립트 없음</dd><dt>DNS 필터</dt><dd>AdGuard DNS 필터 · List-KR DNS</dd><dt>DNS 서버</dt><dd>AdGuard 비필터링 DoH</dd></dl>
+ <div class="rescue">
+ <div class="rescue-top"><h3>주소만 보일 때</h3><span>기존 설치 점검</span></div>
+ <p class="fine">앱에서 필터를 업데이트하고 <b>활성 상태와 규칙 수</b>를 확인하세요. 규칙이 여러 개 있고 갱신이 성공하면 그대로 두세요.</p>
+ <p class="fine"><b>0개이거나 주소 한 줄뿐이라면</b> 아래에서 원본을 검사하세요. 원본이 정상일 때만 기존 설정을 백업하고, 비어 있는 같은 주소의 항목만 제거한 뒤 다시 구독하세요.</p>
+ <div class="pair"><button type="button" class="btn js" id="mac-inspect" data-inspect="mac">원본 두 개 검사</button>
+ <a class="btn subscribe" id="mac-subscribe" href="adguard:subscribe?location=https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt&amp;title=List-KR%20filters%20list%20%28AdGuard%29">List-KR 웹 구독 ↗</a></div>
+ <div hidden class="notice" id="mac-inspected" role="status"></div>
+ <details><summary>웹·DNS 등록 주소와 수동 복구</summary>
+ <p><b>웹 필터</b>　<span id="mac-canonical">List-KR filters list (AdGuard)</span></p><p class="fine">Mac용 AdGuard → 설정 → 필터 → 필터 목록 왼쪽 아래 + → URL로 추가 후 체크</p>
+ <div class="row"><div><b>웹 구독 URL</b><code id="mac-weburl">https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-AdGuard.txt</code></div><button class="copy js" type="button" aria-label="웹 구독 URL 복사" data-key="mac-weburl">복사</button></div>
+ <p class="fine">앱에서 다운로드를 승인하고 활성화하세요. 주소를 새 필터의 이름이나 사용자 규칙에 입력하지 마세요. 출처를 검토한 후에만 신뢰 옵션을 켜세요.</p>
+ <p><b>DNS 필터</b>　List-KR DNS</p>
+ <p class="fine">설정 → DNS → 필터 → +</p>
+ <div class="row"><div><b>DNS 전용 URL</b><code id="mac-dnsurl">https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-DNS.txt</code></div><button class="copy js" type="button" aria-label="DNS 전용 URL 복사" data-key="mac-dnsurl">복사</button></div>
+ <p class="fine">DNS 목록은 반드시 DNS 필터 화면에서 추가하세요. 서버를 선택한 뒤에도 DNS 보호와 필터링이 모두 켜졌는지 확인하세요. 기본 AdGuard DNS 필터도 한 번만 켭니다.</p>
+ </details>
+ <details class="js"><summary>앱에서 내보낸 필터 내용 확인</summary>
+ <p class="fine">목록 하나를 텍스트로 내보낼 수 있다면 해당 .txt를 선택하세요. 또는 그 목록의 규칙 내용을 아래에 붙여 넣으세요. 앱 전체 백업은 사용할 수 없습니다. 이 검사는 파일과 입력을 외부로 보내지 않습니다.</p>
+ <label class="file">규칙 파일<input type="file" id="mac-listfile" accept=".txt,text/plain"></label>
+ <textarea class="rules" id="mac-excerpt" rows="3" autocomplete="off" spellcheck="false" placeholder="규칙 내용을 여기에 붙여 넣으세요" aria-label="검사할 필터의 규칙 본문"></textarea>
+ <div class="tools"><button class="btn" type="button" id="mac-verify">내용 검사</button><button type="button" class="subtle" id="mac-clear">입력 지우기</button></div>
+ <p hidden id="mac-localresult" role="status"></p>
+ </details></div><h3 class="begin">전체 설정 · 새로 시작할 때</h3><details class="opt js"><summary>이 필터와 함께 쓸 유저스크립트</summary>
+ <label class="check"><input type="checkbox" id="mac-opt0" autocomplete="off"><span><b id="mac-name0">adShield Defense</b> · 광고 재삽입 방지</span></label>
+ <label class="check"><input type="checkbox" id="mac-opt1" autocomplete="off"><span><b id="mac-name1">PowerLink Blocker</b> · 나무위키</span></label>
+ <p class="fine" id="mac-scope"></p><p class="fine">선택하면 아래 가져오기 버튼에 포함됩니다. 필터를 바꾸면 보조 선택이 초기화됩니다. 필터를 바꾼 뒤에는 이전 구독과 같은 기능을 하는 기존 스크립트를 끄세요.</p>
+ <details><summary>앱에 누락된 항목만 직접 추가</summary><div class="tools"><a id="mac-one0" href="#mac"></a><a id="mac-one1" href="#mac"></a></div></details></details><label class="switch js"><span>DPI 우회 설정 포함</span><input type="checkbox" id="mac-dpi" role="switch" checked autocomplete="off"></label><p class="fine">Mac용 정식 앱이 필요합니다. Safari용 AdGuard Mini는 이 설정을 가져올 수 없습니다.</p><p class="fine">기존 필터와 DNS 선택이 바뀔 수 있으니 먼저 설정을 내보내세요. 앱에서 가져오기를 승인해야 적용됩니다.</p>
+ <a id="mac-launch" class="primary" href="adguard:import_user_configuration?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.enabled=true&amp;stealth.dpi=true&amp;dns.filters_enabled=true"><span id="mac-launch-label">전체 설정 가져오기 · DPI 포함</span><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4.5 12H19m-6.5-6.5L19 12l-6.5 6.5"/></svg></a>
+ <div class="tools"><a href="https://reports.adguard.com/ko/settings/import.html?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.enabled=true&amp;stealth.dpi=true&amp;dns.filters_enabled=true" target="_blank" class="" id="mac-preview" rel="noreferrer noopener">공식 미리보기 ↗</a><a href="#how">연결 문제 해결 ↓</a></div>
+  <div id="mac-native" class="notice" hidden>가져온 확장 프로그램 목록에 Crackle이 없을 때만 <a href="adguard:userscript?location=https://cdn.jsdelivr.net/npm/@filteringdev/crackle@latest/dist/crackle.user.js"  class=""  rel="noreferrer noopener">AdGuard에 직접 추가 ↗</a>하세요.</div><p class="notice" id="mac-return" hidden role="status">앱에서 가져오기를 승인하세요. 필터가 비어 있으면 위의 전용 구독과 DNS 등록 경로를 이용하세요. 미리보기와 전체 설정은 같은 구성을 전달합니다.</p>
+ <p class="fine">현재 선택한 웹 필터는 <b id="mac-method">커뮤니티 List-KR</b>입니다. 첫 패킷 확대는 ‘앱에서 확인’의 경로를 따르세요.</p><p class="notice" id="mac-update-note" hidden>AdGuard 정식 앱 → 확장 프로그램에서 선택한 원격 스크립트와 업데이트를 확인하세요. 앱 내 설치는 호환성에 따라 동작이 달라질 수 있습니다. 선택한 스크립트의 권한과 출처를 확인한 후 설치를 승인하세요.</p></section><section class="card"><div class="k">02　/　적용 후 확인</div>
+ <div class="head"><h2>처음 한 번만</h2><span aria-live="polite" class="count js" id="mac-number">0 / 4</span></div>
+ <progress class="js" aria-label="직접 점검한 항목" id="mac-meter" max="4" value="0"></progress>
+ <div class="task"><label><input type="checkbox" data-task="ptext" autocomplete="off"><span id="mac-ptext">DPI 보호 · 첫 패킷 옵션 확인</span></label><div class="body"><div id="mac-dpi-info"><p>설정 → 스텔스 모드 또는 추적 보호에서 <b>DPI로부터 보호</b>가 켜졌는지 확인합니다.</p>
+ <div id="mac-packet"><p class="fine">톱니바퀴 → 고급 → 고급 설정에서 아래 키를 찾고, 표시되면 <b>true</b>로 바꾸세요.</p><div id="mac-copy-packet"><div class="row"><div><b>첫 패킷 옵션 검색어</b><code id="mac-pk">stealth.antidpi.increase.first.packet.size.enabled</code></div><button class="copy js" type="button" aria-label="첫 패킷 옵션 검색어 복사" data-key="mac-pk">검색어 복사</button></div></div>
+ <details><summary>스위치가 보이지 않는 경우</summary><p>앱 버전에 따라 이 항목이 없거나 이름이 다릅니다. 구버전 명칭은 Korea Telecom DPI Protection입니다. 항목이 없다면 첫 패킷 확대는 미적용으로 두세요. 확인란은 해당 옵션의 유무까지 점검했다는 뜻입니다.</p><p>HTTP 또는 TLS 첫 조각 크기, 분할 위치와 지연 값은 그대로 두세요. 이 값은 첫 패킷을 늘리는 스위치와 별개입니다.</p></details></div></div>
+ <p id="mac-no-info" hidden>앱의 DPI로부터 보호가 꺼졌는지 확인하세요. 첫 패킷 옵션을 바꿀 필요가 없습니다.</p></div></div><div class="task"><label><input type="checkbox" data-task="script-check" autocomplete="off"><span id="mac-script-check">Crackle과 중복 웹 필터 끄기</span></label><div class="body"><p id="mac-basic">KO, 내장 Classic, YousList와 이 기기의 모든 관리자가 실행하는 Crackle을 끕니다. Mac의 Safari에서는 기존 wBlock 확장을 모두 끄세요. 기기 간 확장 공유를 확인해 iPhone과 분리하세요.</p><p id="mac-warning" hidden>웹용 List-KR, Classic, YousList를 끄고 Crackle은 이 기기의 AdGuard에서만 켜세요. 브라우저의 다른 차단기와 스크립트 관리자는 중복 사용하지 마세요. Crackle 제작자가 안내하는 주 지원 관리자는 Safari용 wBlock과 Firefox용 Violentmonkey입니다. AdGuard 내장판의 작동은 확인이 필요하며 개발자는 계정 제한 가능성을 고지합니다.</p></div></div><div class="task"><label><input type="checkbox" data-task="dnscheck" autocomplete="off"><span id="mac-dnscheck">웹 필터와 DNS 구독 확인</span></label><div class="body">Safari와 HTTPS 필터링을 켭니다. DNS 보호와 DNS 필터링을 켜고 두 목록을 확인하세요. 사용자 정의 규칙의 신뢰 옵션은 출처를 확인한 뒤 선택하세요.</div></div><div class="task"><label><input type="checkbox" data-task="update" autocomplete="off"><span id="mac-update">필터 자동 업데이트 확인</span></label><div class="body">설정 → 일반에서 필터 업데이트 확인 간격을 6시간으로 권장합니다. 없으면 사용 가능한 자동 간격을 선택하고, 시작 시 실행을 켜세요.</div></div>
+ <div id="mac-done" class="ok" hidden>네 항목을 확인했습니다. 새 탭에서 라이브와 다시보기의 재생을 확인하세요.</div>
+ <div class="tools end"><button type="button" class="subtle js" id="mac-reset">표시 초기화</button><a href="https://chzzk.naver.com/" target="_blank" class=""  rel="noreferrer noopener">치지직 열기 ↗</a></div>
+ <p class="fine">확인란은 직접 표시합니다. 기기의 실제 설정은 읽지 않습니다.</p></section></div></article><article data-pane="win" role="tabpanel" aria-labelledby="tab-win" id="win"><a hidden id="win-route-basic-on" href="adguard:import_user_configuration?scheme_version=4&amp;product_type=win&amp;product_version=8.0.5&amp;regular_filters=2,3&amp;adblocking.enabled=1&amp;dns.enabled=1&amp;dns.regular_filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.enabled=1&amp;stealth.dpi=1&amp;dns.filters_enabled=1" data-preview="https://reports.adguard.com/ko/settings/import.html?scheme_version=4&amp;product_type=win&amp;product_version=8.0.5&amp;regular_filters=2,3&amp;adblocking.enabled=1&amp;dns.enabled=1&amp;dns.regular_filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.enabled=1&amp;stealth.dpi=1&amp;dns.filters_enabled=1">basic on</a><a hidden id="win-route-basic-off" href="adguard:import_user_configuration?scheme_version=4&amp;product_type=win&amp;product_version=8.0.5&amp;regular_filters=2,3&amp;adblocking.enabled=1&amp;dns.enabled=1&amp;dns.regular_filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.dpi=0&amp;dns.filters_enabled=1" data-preview="https://reports.adguard.com/ko/settings/import.html?scheme_version=4&amp;product_type=win&amp;product_version=8.0.5&amp;regular_filters=2,3&amp;adblocking.enabled=1&amp;dns.enabled=1&amp;dns.regular_filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.dpi=0&amp;dns.filters_enabled=1">basic off</a><a hidden id="win-route-native-on" href="adguard:import_user_configuration?scheme_version=4&amp;product_type=win&amp;product_version=8.0.5&amp;regular_filters=2,3&amp;adblocking.enabled=1&amp;dns.enabled=1&amp;dns.regular_filters=1&amp;custom_filters=filterslists-KO%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;extensions.enabled=1&amp;extensions.value=Crackle%20%28script%3B%20url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Fcrackle%40latest%2Fdist%2Fcrackle.user.js%29&amp;stealth.enabled=1&amp;stealth.dpi=1&amp;dns.filters_enabled=1" data-preview="https://reports.adguard.com/ko/settings/import.html?scheme_version=4&amp;product_type=win&amp;product_version=8.0.5&amp;regular_filters=2,3&amp;adblocking.enabled=1&amp;dns.enabled=1&amp;dns.regular_filters=1&amp;custom_filters=filterslists-KO%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;extensions.enabled=1&amp;extensions.value=Crackle%20%28script%3B%20url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Fcrackle%40latest%2Fdist%2Fcrackle.user.js%29&amp;stealth.enabled=1&amp;stealth.dpi=1&amp;dns.filters_enabled=1">native on</a><a hidden id="win-route-native-off" href="adguard:import_user_configuration?scheme_version=4&amp;product_type=win&amp;product_version=8.0.5&amp;regular_filters=2,3&amp;adblocking.enabled=1&amp;dns.enabled=1&amp;dns.regular_filters=1&amp;custom_filters=filterslists-KO%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;extensions.enabled=1&amp;extensions.value=Crackle%20%28script%3B%20url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Fcrackle%40latest%2Fdist%2Fcrackle.user.js%29&amp;stealth.dpi=0&amp;dns.filters_enabled=1" data-preview="https://reports.adguard.com/ko/settings/import.html?scheme_version=4&amp;product_type=win&amp;product_version=8.0.5&amp;regular_filters=2,3&amp;adblocking.enabled=1&amp;dns.enabled=1&amp;dns.regular_filters=1&amp;custom_filters=filterslists-KO%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;extensions.enabled=1&amp;extensions.value=Crackle%20%28script%3B%20url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Fcrackle%40latest%2Fdist%2Fcrackle.user.js%29&amp;stealth.dpi=0&amp;dns.filters_enabled=1">native off</a><div class="cols">
+ <section class="card"><div class="k">01　/　필터 확인 및 설치</div><div class="head"><h2>Windows용 AdGuard</h2><span class="badge">Firefox</span></div>
+ <label class="select js">치지직 광고 차단 방식<select id="win-mode" autocomplete="off"><option value="basic">List-KR · 치지직 기본</option><option value="native">KO 표준판 + Crackle · AdGuard 내장</option></select></label><dl class="specs"><dt>웹 필터</dt><dd id="win-web">베이스 · 추적 보호 · List-KR</dd><dt>스크립트</dt><dd id="win-script">별도 스크립트 없음</dd><dt>DNS 필터</dt><dd>AdGuard DNS 필터 · List-KR DNS</dd><dt>DNS 서버</dt><dd>AdGuard 비필터링 DoH</dd></dl>
+ <div class="rescue">
+ <div class="rescue-top"><h3>주소만 보일 때</h3><span>기존 설치 점검</span></div>
+ <p class="fine">앱에서 필터를 업데이트하고 <b>활성 상태와 규칙 수</b>를 확인하세요. 규칙이 여러 개 있고 갱신이 성공하면 그대로 두세요.</p>
+ <p class="fine"><b>0개이거나 주소 한 줄뿐이라면</b> 아래에서 원본을 검사하세요. 원본이 정상일 때만 기존 설정을 백업하고, 비어 있는 같은 주소의 항목만 제거한 뒤 다시 구독하세요.</p>
+ <div class="pair"><button type="button" class="btn js" id="win-inspect" data-inspect="win">원본 두 개 검사</button>
+ <a class="btn subscribe" id="win-subscribe" href="adguard:subscribe?location=https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt&amp;title=List-KR%20filters%20list%20%28AdGuard%29">List-KR 웹 구독 ↗</a></div>
+ <div hidden class="notice" id="win-inspected" role="status"></div>
+ <details><summary>웹·DNS 등록 주소와 수동 복구</summary>
+ <p><b>웹 필터</b>　<span id="win-canonical">List-KR filters list (AdGuard)</span></p><p class="fine">Windows용 AdGuard → 앱 설정 → 필터 편집기 → 새 필터 → URL에서 가져오기</p>
+ <div class="row"><div><b>웹 구독 URL</b><code id="win-weburl">https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-AdGuard.txt</code></div><button class="copy js" type="button" aria-label="웹 구독 URL 복사" data-key="win-weburl">복사</button></div>
+ <p class="fine">앱에서 다운로드를 승인하고 활성화하세요. 주소를 새 필터의 이름이나 사용자 규칙에 입력하지 마세요. 출처를 검토한 후에만 신뢰 옵션을 켜세요. Firefox 독립 확장 창이 뜨면 취소하고 Windows 앱 안에서 직접 추가하세요.</p>
+ <p><b>DNS 필터</b>　List-KR DNS</p>
+ <p class="fine">DNS 보호 → DNS 필터 편집기 → 필터 가져오기 → URL</p>
+ <div class="row"><div><b>DNS 전용 URL</b><code id="win-dnsurl">https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-DNS.txt</code></div><button class="copy js" type="button" aria-label="DNS 전용 URL 복사" data-key="win-dnsurl">복사</button></div>
+ <p class="fine">DNS 목록은 반드시 DNS 필터 화면에서 추가하세요. 서버를 선택한 뒤에도 DNS 보호와 필터링이 모두 켜졌는지 확인하세요. 기본 AdGuard DNS 필터도 한 번만 켭니다.</p>
+ </details>
+ <details class="js"><summary>앱에서 내보낸 필터 내용 확인</summary>
+ <p class="fine">목록 하나를 텍스트로 내보낼 수 있다면 해당 .txt를 선택하세요. 또는 그 목록의 규칙 내용을 아래에 붙여 넣으세요. 앱 전체 백업은 사용할 수 없습니다. 이 검사는 파일과 입력을 외부로 보내지 않습니다.</p>
+ <label class="file">규칙 파일<input type="file" id="win-listfile" accept=".txt,text/plain"></label>
+ <textarea class="rules" id="win-excerpt" rows="3" autocomplete="off" spellcheck="false" placeholder="규칙 내용을 여기에 붙여 넣으세요" aria-label="검사할 필터의 규칙 본문"></textarea>
+ <div class="tools"><button class="btn" type="button" id="win-verify">내용 검사</button><button type="button" class="subtle" id="win-clear">입력 지우기</button></div>
+ <p hidden id="win-localresult" role="status"></p>
+ </details></div><h3 class="begin">전체 설정 · 새로 시작할 때</h3><details class="opt js"><summary>이 필터와 함께 쓸 유저스크립트</summary>
+ <label class="check"><input type="checkbox" id="win-opt0" autocomplete="off"><span><b id="win-name0">adShield Defense</b> · 광고 재삽입 방지</span></label>
+ <label class="check"><input type="checkbox" id="win-opt1" autocomplete="off"><span><b id="win-name1">PowerLink Blocker</b> · 나무위키</span></label>
+ <p class="fine" id="win-scope"></p><p class="fine">선택하면 아래 가져오기 버튼에 포함됩니다. 필터를 바꾸면 보조 선택이 초기화됩니다. 필터를 바꾼 뒤에는 이전 구독과 같은 기능을 하는 기존 스크립트를 끄세요.</p>
+ <details><summary>앱에 누락된 항목만 직접 추가</summary><div class="tools"><a id="win-one0" href="#win"></a><a id="win-one1" href="#win"></a></div></details></details><label class="switch js"><span>DPI 우회 설정 포함</span><input type="checkbox" id="win-dpi" role="switch" checked autocomplete="off"></label><p class="danger"><b>ESET 웹 보호 사용 시 위 스위치를 끄세요.</b> DPI 우회가 악성 사이트 차단을 방해할 수 있습니다.</p><p class="fine">기존 필터와 DNS 선택이 바뀔 수 있으니 먼저 설정을 내보내세요. 앱에서 가져오기를 승인해야 적용됩니다.</p>
+ <a id="win-launch" class="primary" href="adguard:import_user_configuration?scheme_version=4&amp;product_type=win&amp;product_version=8.0.5&amp;regular_filters=2,3&amp;adblocking.enabled=1&amp;dns.enabled=1&amp;dns.regular_filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.enabled=1&amp;stealth.dpi=1&amp;dns.filters_enabled=1"><span id="win-launch-label">전체 설정 가져오기 · DPI 포함</span><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4.5 12H19m-6.5-6.5L19 12l-6.5 6.5"/></svg></a>
+ <div class="tools"><a href="https://reports.adguard.com/ko/settings/import.html?scheme_version=4&amp;product_type=win&amp;product_version=8.0.5&amp;regular_filters=2,3&amp;adblocking.enabled=1&amp;dns.enabled=1&amp;dns.regular_filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.enabled=1&amp;stealth.dpi=1&amp;dns.filters_enabled=1" target="_blank" class="" id="win-preview" rel="noreferrer noopener">공식 미리보기 ↗</a><a href="#how">연결 문제 해결 ↓</a></div>
+  <div id="win-native" class="notice" hidden>가져온 확장 프로그램 목록에 Crackle이 없을 때만 <a href="adguard:userscript?location=https://cdn.jsdelivr.net/npm/@filteringdev/crackle@latest/dist/crackle.user.js"  class=""  rel="noreferrer noopener">AdGuard에 직접 추가 ↗</a>하세요.</div><p class="notice" id="win-return" hidden role="status">앱에서 가져오기를 승인하세요. 필터가 비어 있으면 위의 전용 구독과 DNS 등록 경로를 이용하세요. 미리보기와 전체 설정은 같은 구성을 전달합니다.</p>
+ <p class="fine">현재 선택한 웹 필터는 <b id="win-method">커뮤니티 List-KR</b>입니다. 첫 패킷 확대는 ‘앱에서 확인’의 경로를 따르세요.</p><p class="notice" id="win-update-note" hidden>AdGuard 정식 앱 → 확장 프로그램에서 선택한 원격 스크립트와 업데이트를 확인하세요. 앱 내 설치는 호환성에 따라 동작이 달라질 수 있습니다. 선택한 스크립트의 권한과 출처를 확인한 후 설치를 승인하세요.</p></section><section class="card"><div class="k">02　/　적용 후 확인</div>
+ <div class="head"><h2>처음 한 번만</h2><span aria-live="polite" class="count js" id="win-number">0 / 4</span></div>
+ <progress class="js" aria-label="직접 점검한 항목" id="win-meter" max="4" value="0"></progress>
+ <div class="task"><label><input type="checkbox" data-task="ptext" autocomplete="off"><span id="win-ptext">DPI 보호 · 첫 패킷 옵션 확인</span></label><div class="body"><div id="win-dpi-info"><p>보호 → 추적 보호 → 사용자 지정에서 <b>DPI로부터 보호</b>가 켜졌는지 확인합니다.</p>
+ <div id="win-packet"><p class="fine">추적 보호 → 사용자 지정 → DPI로부터 보호 또는 설정 → 앱 설정 → 고급에서 <b>첫 패킷 크기 늘리기</b>가 보이면 켜세요. AdGuard 7은 설정 → 일반 → 고급 설정에 있습니다.</p><div id="win-copy-packet"><div class="row"><div><b>첫 패킷 옵션 검색어</b><code id="win-pk">Increase first packet size</code></div><button class="copy js" type="button" aria-label="첫 패킷 옵션 검색어 복사" data-key="win-pk">검색어 복사</button></div></div>
+ <details><summary>스위치가 보이지 않는 경우</summary><p>앱 버전에 따라 이 항목이 없거나 이름이 다릅니다. 구버전 명칭은 Korea Telecom DPI Protection입니다. 항목이 없다면 첫 패킷 확대는 미적용으로 두세요. 확인란은 해당 옵션의 유무까지 점검했다는 뜻입니다.</p><p>HTTP 또는 TLS 첫 조각 크기, 분할 위치와 지연 값은 그대로 두세요. 이 값은 첫 패킷을 늘리는 스위치와 별개입니다.</p></details></div></div>
+ <p id="win-no-info" hidden>앱의 DPI로부터 보호가 꺼졌는지 확인하세요. 첫 패킷 옵션을 바꿀 필요가 없습니다.</p></div></div><div class="task"><label><input type="checkbox" data-task="script-check" autocomplete="off"><span id="win-script-check">Crackle과 중복 웹 필터 끄기</span></label><div class="body"><p id="win-basic">KO, 내장 Classic, YousList와 이 기기의 모든 관리자가 실행하는 Crackle을 끕니다. Firefox 독립 광고 차단기와 중복 적용하지 마세요.</p><p id="win-warning" hidden>웹용 List-KR, Classic, YousList를 끄고 Crackle은 이 기기의 AdGuard에서만 켜세요. 브라우저의 다른 차단기와 스크립트 관리자는 중복 사용하지 마세요. Crackle 제작자가 안내하는 주 지원 관리자는 Safari용 wBlock과 Firefox용 Violentmonkey입니다. AdGuard 내장판의 작동은 확인이 필요하며 개발자는 계정 제한 가능성을 고지합니다.</p></div></div><div class="task"><label><input type="checkbox" data-task="dnscheck" autocomplete="off"><span id="win-dnscheck">웹 필터와 DNS 구독 확인</span></label><div class="body">Firefox와 HTTPS 필터링을 켭니다. DNS 보호와 DNS 필터링을 켜고 두 목록을 확인하세요. 사용자 정의 규칙의 신뢰 옵션은 출처를 확인한 뒤 선택하세요.</div></div><div class="task"><label><input type="checkbox" data-task="update" autocomplete="off"><span id="win-update">필터 자동 업데이트 확인</span></label><div class="body">설정 → 앱 설정 → 업데이트에서 필터 업데이트 확인 간격을 6시간으로 권장합니다. 없으면 사용 가능한 자동 간격을 선택하고, 시작 시 실행을 켜세요.</div></div>
+ <div id="win-done" class="ok" hidden>네 항목을 확인했습니다. 새 탭에서 라이브와 다시보기의 재생을 확인하세요.</div>
+ <div class="tools end"><button type="button" class="subtle js" id="win-reset">표시 초기화</button><a href="https://chzzk.naver.com/" target="_blank" class=""  rel="noreferrer noopener">치지직 열기 ↗</a></div>
+ <p class="fine">확인란은 직접 표시합니다. 기기의 실제 설정은 읽지 않습니다.</p></section></div></article><article data-pane="ios" role="tabpanel" aria-labelledby="tab-ios" id="ios"><a hidden id="ios-route-premium" href="adguard://apply_settings?json=%7B%22version%22%3A1%2C%22cb_filter_default%22%3A%5B%7B%22id%22%3A2%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A3%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A11%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A227%2C%22enable%22%3Afalse%7D%2C%7B%22id%22%3A244%2C%22enable%22%3Afalse%7D%5D%2C%22cb_filter_default_override%22%3Afalse%2C%22cb_filter_custom%22%3A%5B%7B%22name%22%3A%22filterslists-KO%20standard%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%22%7D%5D%2C%22cb_filter_custom_override%22%3Afalse%2C%22dns_server_id%22%3A30%2C%22dns_filter_list%22%3A%5B%7B%22name%22%3A%22AdGuard%20DNS%20filter%22%2C%22url%22%3A%22https%3A%2F%2Ffilters.adtidy.org%2Fdns%2Ffilter_1_ios.txt%22%7D%2C%7B%22name%22%3A%22List-KR%20DNS%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%22%7D%5D%2C%22dns_filter_list_override%22%3Afalse%7D" data-dns="adguard://systemProtection/on">premium</a><a hidden id="ios-route-pro" href="adguard-pro://apply_settings?json=%7B%22version%22%3A1%2C%22cb_filter_default%22%3A%5B%7B%22id%22%3A2%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A3%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A11%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A227%2C%22enable%22%3Afalse%7D%2C%7B%22id%22%3A244%2C%22enable%22%3Afalse%7D%5D%2C%22cb_filter_default_override%22%3Afalse%2C%22cb_filter_custom%22%3A%5B%7B%22name%22%3A%22filterslists-KO%20standard%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%22%7D%5D%2C%22cb_filter_custom_override%22%3Afalse%2C%22dns_server_id%22%3A30%2C%22dns_filter_list%22%3A%5B%7B%22name%22%3A%22AdGuard%20DNS%20filter%22%2C%22url%22%3A%22https%3A%2F%2Ffilters.adtidy.org%2Fdns%2Ffilter_1_ios.txt%22%7D%2C%7B%22name%22%3A%22List-KR%20DNS%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%22%7D%5D%2C%22dns_filter_list_override%22%3Afalse%7D" data-dns="adguard-pro://systemProtection/on">pro</a><div class="cols">
+ <section class="card"><div class="k">01　/　필터 확인 및 설치</div><div class="head"><h2>AdGuard + wBlock Scripts</h2><span class="badge">Safari</span></div>
+ <label class="select js">설치한 앱<select id="ios-mode" autocomplete="off"><option value="premium">AdGuard 일반 앱 · Premium</option><option value="pro">별도 AdGuard Pro 앱</option></select></label><dl class="specs"><dt>웹 필터</dt><dd id="ios-web">베이스 · 추적 보호 · 모바일 · KO 표준판</dd><dt>스크립트</dt><dd id="ios-script">wBlock Scripts · Crackle</dd><dt>DNS 필터</dt><dd>AdGuard DNS 필터 · List-KR DNS</dd><dt>DNS 서버</dt><dd>AdGuard 비필터링 DoH</dd></dl>
+ <div class="rescue">
+ <div class="rescue-top"><h3>주소만 보일 때</h3><span>기존 설치 점검</span></div>
+ <p class="fine">앱에서 필터를 업데이트하고 <b>활성 상태와 규칙 수</b>를 확인하세요. 규칙이 여러 개 있고 갱신이 성공하면 그대로 두세요.</p>
+ <p class="fine"><b>0개이거나 주소 한 줄뿐이라면</b> 아래에서 원본을 검사하세요. 원본이 정상일 때만 기존 설정을 백업하고, 비어 있는 같은 주소의 항목만 제거한 뒤 다시 구독하세요.</p>
+ <div class="pair"><button type="button" class="btn js" id="ios-inspect" data-inspect="ios">원본 두 개 검사</button>
+ <a class="btn subscribe" id="ios-subscribe" href="adguard://subscribe?location=https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt&amp;title=filterslists-KO%20%28AdGuard%29">KO 표준판 웹 구독 ↗</a></div>
+ <div hidden class="notice" id="ios-inspected" role="status"></div>
+ <details><summary>웹·DNS 등록 주소와 수동 복구</summary>
+ <p><b>웹 필터</b>　<span id="ios-canonical">filterslists-KO (AdGuard)</span></p><p class="fine">AdGuard → Safari 보호 → 필터 → 사용자 정의 → 필터 추가</p>
+ <div class="row"><div><b>웹 구독 URL</b><code id="ios-weburl">https://cdn.jsdelivr.net/npm/@filteringdev/filterslists-ko@latest/dist/filterslist-AdGuard.txt</code></div><button class="copy js" type="button" aria-label="웹 구독 URL 복사" data-key="ios-weburl">복사</button></div>
+ <p class="fine">Safari용 콘텐츠 차단기와 고급 보호도 켜세요. 앱에서 규칙 수가 보이지 않으면 업데이트 완료와 활성 상태를 확인하세요.</p>
+ <p><b>DNS 필터</b>　List-KR DNS</p>
+ <p class="fine">보호 → DNS 보호 → DNS 필터링 → DNS 필터 → 필터 추가</p>
+ <div class="row"><div><b>DNS 전용 URL</b><code id="ios-dnsurl">https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-DNS.txt</code></div><button class="copy js" type="button" aria-label="DNS 전용 URL 복사" data-key="ios-dnsurl">복사</button></div><div class="tools"><a href="adguard://apply_settings?json=%7B%22version%22%3A1%2C%22dns_filter_list%22%3A%5B%7B%22name%22%3A%22List-KR%20DNS%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%22%7D%5D%2C%22dns_filter_list_override%22%3Afalse%7D"  class="btn" id="ios-dd" rel="noreferrer noopener">List-KR DNS만 추가 ↗</a><a href="adguard://apply_settings?json=%7B%22version%22%3A1%2C%22dns_filter_list%22%3A%5B%7B%22name%22%3A%22AdGuard%20DNS%20filter%22%2C%22url%22%3A%22https%3A%2F%2Ffilters.adtidy.org%2Fdns%2Ffilter_1_ios.txt%22%7D%5D%2C%22dns_filter_list_override%22%3Afalse%7D"  class="btn" id="ios-base-dd" rel="noreferrer noopener">기본 DNS 목록만 추가 ↗</a></div>
+ <p class="fine">DNS 목록은 반드시 DNS 필터 화면에서 추가하세요. 서버를 선택한 뒤에도 DNS 보호와 필터링이 모두 켜졌는지 확인하세요. 기본 AdGuard DNS 필터도 한 번만 켭니다.</p>
+ </details>
+ <details class="js"><summary>앱에서 내보낸 필터 내용 확인</summary>
+ <p class="fine">목록 하나를 텍스트로 내보낼 수 있다면 해당 .txt를 선택하세요. 또는 그 목록의 규칙 내용을 아래에 붙여 넣으세요. 앱 전체 백업은 사용할 수 없습니다. 이 검사는 파일과 입력을 외부로 보내지 않습니다.</p>
+ <label class="file">규칙 파일<input type="file" id="ios-listfile" accept=".txt,text/plain"></label>
+ <textarea class="rules" id="ios-excerpt" rows="3" autocomplete="off" spellcheck="false" placeholder="규칙 내용을 여기에 붙여 넣으세요" aria-label="검사할 필터의 규칙 본문"></textarea>
+ <div class="tools"><button class="btn" type="button" id="ios-verify">내용 검사</button><button type="button" class="subtle" id="ios-clear">입력 지우기</button></div>
+ <p hidden id="ios-localresult" role="status"></p>
+ </details></div><h3 class="begin">전체 설정 · 새로 시작할 때</h3><details class="opt js"><summary>다른 사이트용 스크립트 추가</summary>
+  <label class="check"><input type="checkbox" id="ios-namu" autocomplete="off">NamuLink · 나무위키 파워링크</label>
+  <b>tinyShield · 광고 재삽입 방지</b>
+  <p class="fine">내장 전체판을 끄세요. 문제가 있는 사이트 하나를 입력하면 Safari용 그룹판을 찾습니다. 입력값은 기기에서 대조하고 해당 그룹 파일을 CDN에서 받습니다.</p>
+  <label for="domain" class="fine">사이트 도메인</label>
+  <div class="search"><input type="text" id="domain" autocapitalize="none" spellcheck="false" autocomplete="off" placeholder="example.org"><button id="lookup" type="button" class="btn">찾아 추가</button></div>
+  <p id="found" hidden role="status"></p>
+  <div class="tools"><a href="https://cdn.jsdelivr.net/npm/@filteringdev/tinyshield@latest/dist/grouped/" rel="noreferrer noopener" target="_blank">공식 그룹 목록 ↗</a><button type="button" class="subtle" id="remove" hidden>그룹판 빼기</button></div>
+  <p class="fine">추가한 사이트의 실행 권한도 허용하세요. 그룹 파일명이 바뀌면 다시 찾아야 할 수 있습니다.</p></details><p class="notice">iOS용 AdGuard와 wBlock은 DPI 우회와 첫 패킷 확대를 지원하지 않습니다.</p><p class="fine">기존 필터와 DNS 선택이 바뀔 수 있으니 먼저 설정을 내보내세요. 앱에서 가져오기를 승인해야 적용됩니다.</p>
+ <a id="ios-launch" class="primary" href="adguard://apply_settings?json=%7B%22version%22%3A1%2C%22cb_filter_default%22%3A%5B%7B%22id%22%3A2%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A3%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A11%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A227%2C%22enable%22%3Afalse%7D%2C%7B%22id%22%3A244%2C%22enable%22%3Afalse%7D%5D%2C%22cb_filter_default_override%22%3Afalse%2C%22cb_filter_custom%22%3A%5B%7B%22name%22%3A%22filterslists-KO%20standard%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%22%7D%5D%2C%22cb_filter_custom_override%22%3Afalse%2C%22dns_server_id%22%3A30%2C%22dns_filter_list%22%3A%5B%7B%22name%22%3A%22AdGuard%20DNS%20filter%22%2C%22url%22%3A%22https%3A%2F%2Ffilters.adtidy.org%2Fdns%2Ffilter_1_ios.txt%22%7D%2C%7B%22name%22%3A%22List-KR%20DNS%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%22%7D%5D%2C%22dns_filter_list_override%22%3Afalse%7D"><span id="ios-launch-label">일반 앱 전체 설정 열기</span><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4.5 12H19m-6.5-6.5L19 12l-6.5 6.5"/></svg></a>
+ <p class="fine">전체 설정 버튼은 선택한 스크립트 주소도 복사합니다. AdGuard를 승인한 뒤 다음 단계를 진행하세요.</p><p class="notice" id="ios-return" hidden role="status">승인 후 wBlock에 스크립트 주소를 등록하세요. 앱이 열리지 않으면 아래 대체 경로를 이용하세요.</p>
+ <a class="soft js" href="wblockapp://" data-wb="ios" id="ios-wb-launch">주소 복사 후 wBlock 열기 ↗</a>
+ <div class="actionbox" id="ios-wb"><h3>wBlock · 스크립트만 등록</h3>
+ <p id="ios-hint" class="notice" hidden>열리지 않으면 wBlock을 직접 열고 아래 주소를 복사하세요.</p>
+ <p class="fine">Userscripts → + → Userscript → URL에서 주소를 붙여 넣으세요. <b id="list-route">Single URL → Next → Add</b></p>
+ <div class="row"><div><b>선택한 공식 주소</b><code id="ios-cr">https://cdn.jsdelivr.net/npm/@filteringdev/crackle@latest/dist/crackle.user.js</code></div><button class="copy js" type="button" aria-label="선택한 공식 주소 복사" data-key="ios-cr">복사</button></div>
+ <div class="tools"><a href="https://apps.apple.com/kr/app/id6746388723" target="_blank" class=""  rel="noreferrer noopener">wBlock 받기 ↗</a><a href="#builder" data-builder="open" class="js">백업으로 일괄 설정 ↓</a></div>
+ <p class="fine">URL 등록과 JSON 복원 중 한 가지만 사용하세요. 기존 원격판은 켜고 중복본은 끕니다. Crackle 개발자는 계정 제한 가능성을 알립니다.</p></div><details><summary>iPhone 파일 미리보기에서 열리지 않을 때</summary><p>동봉한 <a class="kei-file" href="downloads/CHZZK-iOS-Fix.pdf">CHZZK-iOS-Fix.pdf</a>의 버튼을 누르거나 <a class="kei-file" href="downloads/CHZZK-iOS-Fix.txt">CHZZK-iOS-Fix.txt</a>에서 앱에 맞는 한 줄을 복사해 Safari 주소창에서 여세요. 또는 아래 주소를 사용하세요.</p><div class="row"><div><b>현재 선택한 앱의 설정 주소</b><code id="ios-url">adguard://apply_settings?json=%7B%22version%22%3A1%2C%22cb_filter_default%22%3A%5B%7B%22id%22%3A2%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A3%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A11%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A227%2C%22enable%22%3Afalse%7D%2C%7B%22id%22%3A244%2C%22enable%22%3Afalse%7D%5D%2C%22cb_filter_default_override%22%3Afalse%2C%22cb_filter_custom%22%3A%5B%7B%22name%22%3A%22filterslists-KO%20standard%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%22%7D%5D%2C%22cb_filter_custom_override%22%3Afalse%2C%22dns_server_id%22%3A30%2C%22dns_filter_list%22%3A%5B%7B%22name%22%3A%22AdGuard%20DNS%20filter%22%2C%22url%22%3A%22https%3A%2F%2Ffilters.adtidy.org%2Fdns%2Ffilter_1_ios.txt%22%7D%2C%7B%22name%22%3A%22List-KR%20DNS%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%22%7D%5D%2C%22dns_filter_list_override%22%3Afalse%7D</code></div><button class="copy js" type="button" aria-label="현재 선택한 앱의 설정 주소 복사" data-key="ios-url">복사</button></div></details></section><section class="card"><div class="k">02　/　적용 후 확인</div>
+ <div class="head"><h2>처음 한 번만</h2><span aria-live="polite" class="count js" id="ios-number">0 / 4</span></div>
+ <progress class="js" aria-label="직접 점검한 항목" id="ios-meter" max="4" value="0"></progress>
+ <div class="task"><label><input type="checkbox" data-task="webcheck" autocomplete="off"><span id="ios-webcheck">Safari 보호와 고급 보호 켜기</span></label><div class="body">설정 → 앱 → Safari → 확장 프로그램에서 AdGuard 차단기와 웹 확장을 허용하세요. 기존 List-KR 웹, Classic, YousList는 끕니다.</div></div><div class="task"><label><input type="checkbox" data-task="dnscheck" autocomplete="off"><span id="ios-dnscheck">DNS 보호와 로컬 필터 확인</span></label><div class="body">AdGuard 구현을 선택하고 로컬 VPN을 허용하세요. AdGuard DNS 필터와 List-KR DNS를 각각 한 번만 켭니다.<p class="fine"><a href="adguard://systemProtection/on"  class="btn" id="ios-dns" rel="noreferrer noopener">DNS 보호 켜기 ↗</a></p></div></div><div class="task"><label><input type="checkbox" data-task="script-check" autocomplete="off"><span id="ios-script-check">wBlock 필터 0개 · Scripts만 켜기</span></label><div class="body">Safari에서 AdGuard 확장은 유지하고 wBlock 1~5와 Element Zapper를 끕니다. wBlock Scripts를 켜고 치지직과 추가한 사이트에서 실행을 허용하세요. 앱의 기본·사용자 필터를 모두 끄고 적용하세요. 내장 tinyShield와 선택하지 않은 스크립트도 끕니다.<details><summary>사이트 권한과 예외</summary><p>chzzk.naver.com과 필요한 사이트만 허용하세요. 주입에 문제가 있다면 배포자 안내에 따라 Safari에서 모든 웹사이트 접근을 허용하고, wBlock의 개별 사이트 설정에서 적용 범위를 한정하세요. 치지직에서는 콘텐츠 필터링만 끄고 유저스크립트는 켭니다. 전체 예외는 사용하지 마세요.</p></details></div></div><div class="task"><label><input type="checkbox" data-task="update" autocomplete="off"><span id="ios-update">스크립트 자동 갱신 켜기</span></label><div class="body">wBlock 자동 업데이트에서 필터는 끄고 유저스크립트와 각 선택 항목은 켭니다. 6시간 간격을 권장합니다. AdGuard 자동 업데이트를 켜고 iPhone 설정 → 일반에서 두 앱의 백그라운드 앱 새로 고침을 허용하세요. 실제 시점은 iOS가 정합니다.</div></div>
+ <div id="ios-done" class="ok" hidden>네 항목을 확인했습니다. 새 탭에서 라이브와 다시보기의 재생을 확인하세요.</div>
+ <div class="tools end"><button type="button" class="subtle js" id="ios-reset">표시 초기화</button><a href="https://chzzk.naver.com/" target="_blank" class=""  rel="noreferrer noopener">치지직 열기 ↗</a></div>
+ <p class="fine">확인란은 직접 표시합니다. 기기의 실제 설정은 읽지 않습니다.</p></section></div></article>
+<div class="drawer">
+<details id="builder" hidden><summary id="builder-title"><span>iPhone · wBlock 설정 파일 만들기 <small>백업 JSON 변환</small></span></summary>
+ <p>Mac이나 Windows에서도 이 화면에서 iPhone용 파일을 만들 수 있습니다. wBlock 4.0.1의 백업 형식을 기준으로 합니다.</p>
+ <p><b>1　백업 준비</b>　기기별로 구분하려면 wBlock의 iCloud 동기화를 먼저 끕니다. 처음 사용해도 앱 초기 설정을 마치고 설정 → 동기화 및 백업에서 iPhone의 최신 JSON을 내보내세요. 원본은 별도 보관하세요.</p>
+ <p class="danger"><b>2　적용 범위</b>　복원하면 wBlock의 전체 설정이 변경됩니다. 복사본에서 모든 필터와 필터 갱신, 요소 숨김, 기존 요소 제거 규칙, URL 리디렉션, 자동 재생 차단과 선택 외 스크립트를 끕니다. 사이트별 자동 재생 차단 목록을 비웁니다. 원본 파일과 AdGuard 설정은 변경하지 않습니다.</p>
+ <p>켜 둘 스크립트　<b id="selected">Crackle</b>　<a href="#ios">선택 변경 ↑</a></p>
+ <p class="fine">항목별 적용 사이트를 제한하고, 스크립트만 6시간마다 갱신 확인하도록 설정합니다. 각 항목의 사이트에서도 wBlock 콘텐츠 필터링을 끕니다. 다른 사이트에서 쓸 기존 스크립트가 필요하다면 URL 방식으로 설치하세요.</p>
+ <div class="needs"><label class="file">내 iPhone의 wBlock 백업<input id="wbfile" type="file" accept=".json,application/json"></label>
+ <p hidden id="report" role="status"></p><button class="primary" id="generate" type="button" disabled>스크립트 전용 JSON 저장</button>
+ <p hidden id="status" role="status"></p>
+ <details><summary>공식 파일 직접 선택</summary><p>CDN 자동 다운로드가 막힐 때만 아래 공식 주소에서 원래 이름 그대로 저장한 .user.js 파일을 선택하세요. 파일의 헤더만으로 출처와 무결성을 보장할 수 없습니다.</p>
+ <div class="actions"><a href="https://cdn.jsdelivr.net/npm/@filteringdev/crackle@latest/dist/crackle.user.js" target="_blank" class=""  rel="noreferrer noopener">Crackle ↗</a><a href="https://cdn.jsdelivr.net/npm/@filteringdev/namulink@latest/dist/NamuLink.user.js" target="_blank" class=""  rel="noreferrer noopener">NamuLink ↗</a></div>
+ <label class="file">공식 원문<input type="file" accept=".js,.user.js,text/javascript,application/javascript" id="local" multiple></label></details></div>
+ <p><b>3　가져오기</b>　wBlock-iPhone-Scripts.json을 iPhone으로 옮겨 동기화 및 백업에서 복원한 뒤 완료 화면을 확인하세요. 필터 0개와 선택한 스크립트만 켜졌는지, Safari 확장 권한이 맞는지 확인하세요. 복원 직전 백업을 쓰면 나중에 추가한 항목이 남는 일을 줄일 수 있습니다.</p>
+ <p class="notice">백업은 기기 안에서만 처리됩니다. 공식 CDN에서 배포 파일을 받으며 이 화면에서 스크립트를 실행하지 않습니다. 백업에는 개인 규칙이 들어갈 수 있으므로 외부 공유를 피하세요.</p></details>
+<details><summary>필터 이름으로 URL이 보이는 경우</summary>
+<p><b>이름과 내용은 따로 확인합니다.</b>　Windows용 AdGuard의 구독 명세에는 제목을 읽지 못하면 URL을 이름으로 표시하는 동작이 있습니다. 앱이나 설치 방식에 따라 표시가 다릅니다. 규칙이 실제로 내려오고 업데이트가 성공하면 이름 때문에 다시 설치할 필요는 없습니다.</p>
+<p><b>원본과 기기 구분</b>　‘원본 두 개 검사’는 현재 선택한 한국어 웹 목록과 List-KR DNS를 배포 서버에서 읽습니다. 파일 제목, 규칙 형식과 줄 수를 표시합니다. 조건문과 중복, 플랫폼별 변환 때문에 앱의 적용 규칙 수와 다를 수 있습니다. 브라우저의 연결 실패는 앱의 설치 실패를 뜻하지 않습니다.</p>
+<p><b>복구 순서</b>　앱에서 먼저 필터를 갱신하세요. 이름이 주소여도 규칙이 있으면 켠 채 유지하세요. 목록이 0개이거나 한 줄인 상태가 계속되면 백업 후 잘못 등록된 항목만 제거하세요. 웹은 제목과 주소를 분리한 구독 버튼, DNS는 DNS 필터 화면을 이용하세요. 주소가 사용자 규칙 한 줄에만 들어갔다면 그 줄을 제거하고 URL로 다시 등록하세요.</p>
+<p><b>일괄 가져오기</b>　전체 설정과 공식 미리보기는 동일한 설정을 전달합니다. 새로 등록한 뒤 앱의 사용자 정의 필터에서 확인하세요. DNS 보호와 DNS 필터링의 스위치는 서로 다릅니다. 앱 버전에 따라 별도로 켜야 할 수 있습니다.</p>
+<p><b>배포 서버에 연결할 수 없다면</b>　ZIP의 Offline 폴더에 2026년 12월 18일 기준으로 재구성한 규칙 파일이 있습니다. 데스크톱에서만 임시로 사용하고 구독이 복구되면 오프라인판을 끄세요. 자동 갱신은 원격 구독에서만 가능합니다.</p></details>
+<details><summary>iPhone에 wBlock Scripts를 선택한 이유</summary>
+ <p><b>관리 편의</b>　Userscripts는 필터 목록 관리가 필요 없어 초기 구성이 간단합니다. iOS 정식판 1.8.6은 1.8.4에서 중단한 자동 업데이트 확인이 비활성 상태입니다. wBlock 4.0.1은 스크립트만 별도로 자동 갱신할 수 있고 Crackle 제작자가 Safari용으로 권장합니다.</p>
+ <p><b>사용자 평가</b>　2026년 12월 18일 확인한 App Store의 전체 앱 평점입니다. 한국에서 wBlock은 4.9점(12건), Userscripts는 4.4점(13건)이며 미국에서는 각각 4.8점(221건), 4.3점(193건)입니다. 한국 표본이 작고 용도가 달라 자동 갱신과 개발자 안내에 더 큰 비중을 뒀습니다.</p>
+ <p>미국 리뷰에는 wBlock에서 스크립트 관리가 편했다는 후기가 있고, 한국 리뷰에는 iOS 18에서 실행이 원활하지 않았다는 사례도 있습니다. Userscripts는 단순한 구성에 대한 호평과 파일 폴더 접근 문제 보고가 함께 있습니다. 배터리 사용량과 치지직 차단율은 실측하지 않았습니다.</p>
+ <p><b>필터가 겹치지 않도록</b>　wBlock Scripts는 동적 네트워크 규칙과 요소 숨김도 처리합니다. 그래서 Safari 차단기 1~5와 앱 안의 필터를 함께 끕니다. 치지직 팝업에서는 콘텐츠 필터링만 끄고 유저스크립트를 켜세요. 전체 예외에 등록하면 스크립트도 꺼질 수 있습니다.</p></details>
+<details id="how"><summary>연결 문제와 원래 설정 복구</summary>
+<p><b>앱이 열리지 않을 때</b>　Mac·Windows는 공식 미리보기에서 가져오기를 누르세요. iPhone은 <a class="kei-file" href="downloads/CHZZK-iOS-Fix.pdf">CHZZK-iOS-Fix.pdf</a>를 열거나 <a class="kei-file" href="downloads/CHZZK-iOS-Fix.txt">CHZZK-iOS-Fix.txt</a>의 긴 주소를 Safari 주소창에 붙여 넣으세요.</p>
+<p><b>DPI 우회 후 사이트가 열리지 않을 때</b>　데스크톱 AdGuard에서 DPI로부터 보호를 끄고 첫 패킷 옵션을 원래 값으로 되돌리세요. 스텔스 모드나 추적 보호의 다른 기존 옵션도 확인하세요. DPI 보호의 효과는 통신사와 네트워크에 따라 달라집니다.</p>
+<p><b>재생이 멈출 때</b>　한국어 웹 필터와 Crackle 중복을 먼저 확인하세요. DNS 보호의 두 목록은 같은 주소를 여러 번 추가하지 마세요. Firefox가 별도 DoH를 쓰거나 Safari가 비공개 릴레이를 쓰면 AdGuard 적용 경로가 달라질 수 있습니다.</p>
+<p><b>자동 갱신</b>　웹과 DNS는 URL 구독입니다. 각 앱에서 한 차례 업데이트한 뒤 탭을 새로 열어 라이브, 다시보기, 중간 광고 구간을 확인하세요. 가져오기 링크는 자동 갱신 간격을 바꾸지 않습니다.</p>
+<p><b>원복</b>　새로 등록한 구독과 스크립트를 끄고, 백업한 앱 설정과 기존 DNS 공급자를 복원하세요. iPhone에서 일반 앱과 별도 Pro 앱 중 한 곳만 사용하세요. wBlock은 기존 JSON을 복원한 뒤 새로 추가한 스크립트가 남아 있으면 직접 끄거나 삭제하세요.</p></details>
+<details><summary>직접 등록할 경우 사용할 공식 URL</summary>
+<div class="row"><div><b>Mac · Windows 웹용 List-KR</b><code id="lk">https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-AdGuard.txt</code></div><button type="button" data-key="lk">복사</button></div><div class="row"><div><b>KO 표준판 · iPhone 및 데스크톱 대체 구성</b><code id="ko">https://cdn.jsdelivr.net/npm/@filteringdev/filterslists-ko@latest/dist/filterslist-AdGuard.txt</code></div><button type="button" data-key="ko">복사</button></div><div class="row"><div><b>DNS 서버 · 필터링 미사용</b><code id="resolver">https://unfiltered.adguard-dns.com/dns-query</code></div><button type="button" data-key="resolver">복사</button></div><div class="row"><div><b>한국어 DNS 필터 · 세 기기 공통</b><code id="dns">https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-DNS.txt</code></div><button type="button" data-key="dns">복사</button></div><div class="row"><div><b>기본 AdGuard DNS 필터 · iOS에서 누락된 경우만</b><code id="iosdns">https://filters.adtidy.org/dns/filter_1_ios.txt</code></div><button type="button" data-key="iosdns">복사</button></div>
+</details>
+<details><summary>한국어 필터 선택 근거</summary><p><b>List-KR</b>은 치지직의 광고 상태 조회와 일부 터널 요청을 차단합니다. 정식 데스크톱 앱에서는 일부 광고 응답을 비우고 특정 미디어 요청에 짧은 대체 영상을 돌려줍니다. 12월 17일 한국 시각에 병합된 #1160은 차단 감지를 일으키던 네이버 공통 규칙과 배너를 수정했습니다. 개발자의 재생 확인은 로그아웃 상태의 AdGuard MV3 확장 라이브·다시보기 각 한 건이며, 중간 광고는 규칙만 확인했습니다.</p><p><b>filterslists-KO 표준판과 Crackle</b>은 iOS에서 역할을 나눕니다. KO는 치지직에 한해 네이버 광고 요청 세 경로에 예외를 두고, Crackle은 인식하는 응답의 광고 정보를 바꿉니다. 이 예외는 데스크톱 정식 앱에는 적용되지 않습니다. List-KR이 먼저 요청을 막거나 응답을 비우면 Crackle이 처리할 원문이 없을 수 있습니다. 세 조합을 같은 조건에서 실측한 순위는 아닙니다.</p><p><b>YousList</b>의 치지직 명시 규칙은 종료 배너 숨김에 집중합니다. 다른 두 목록에 중복 등록하지 않습니다. DNS는 도메인만 구분합니다. naver.com, pstatic.net, veta.naver.com을 통째로 막는 규칙은 추가하지 마세요.</p></details>
+<details><summary>필터별 보조 스크립트 선택 기준</summary><p>List-KR에서 안내하는 adShield Defense는 광고 재삽입을 막고 PowerLink Blocker는 나무위키를 대상으로 합니다. filterslists-KO가 안내하는 tinyShield와 NamuLink도 각각 같은 목적입니다. 한 사이트에 같은 역할의 두 스크립트를 함께 설치하지 마세요.</p><p>데스크톱에서 해당 웹 필터를 고른 뒤 필요한 두 항목을 각각 선택할 수 있습니다. adShield Defense는 iOS Userscripts, PowerLink Blocker는 Gecko를 우선 지원하므로 AdGuard 내장 경로는 호환성을 확인하세요. iPhone은 KO용 주소만 제시합니다. Safari 확장에서 tinyShield는 사이트별 그룹판만 사용합니다.</p><p>YousList의 공식 안내에는 전용 유저스크립트가 없습니다. 치지직을 우선해 기본 구성에서 뺐습니다. 하단 기술 문서에서 각 제작자의 설치 안내를 볼 수 있습니다.</p></details>
+<details><summary>원본 규칙과 기술 문서</summary><div class="sources"><a rel="noreferrer noopener" class="" href="https://github.com/List-KR/List-KR">List-KR 공식 구독 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/List-KR/List-KR/blob/0a090665d8ceb723923731d15d81242747770a32/filterslists/adblocking/filters-share/specific_URL.txt#L140-L147">광고 상태 및 터널 요청 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/List-KR/List-KR/blob/0a090665d8ceb723923731d15d81242747770a32/filterslists/adblocking/filters-AG/antiadblock.txt#L182-L197">데스크톱 응답 대체 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/List-KR/List-KR/pull/1160">치지직 테스트 #1160 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/List-KR/List-KR/blob/0a090665d8ceb723923731d15d81242747770a32/filterslists/filterslists.config.json#L44-L52">List-KR DNS 제외 목록 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/FilteringDev/filterslists-KO">KO 버전 비교 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/FilteringDev/filterslists-KO/blob/67ca4d1a1c84db1b7ee7b60d020ff8f64fc67780/filterslists/antiadblockplus/filters-AG/antiadblock.txt#L1-L8">KO의 iOS 예외 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/FilteringDev/crackle">Crackle 작동 및 주의사항 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/FilteringDev/crackle/blob/main/builder/source/build.ts">Crackle 갱신 주소 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/0xCUB3/wBlock">wBlock 자동 업데이트 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/0xCUB3/wBlock/blob/4.0.1/wBlock/BackupManager.swift">wBlock 가져오기 형식 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/0xCUB3/wBlock/blob/4.0.1/wBlockCoreService/ProtobufDataManager.swift#L976-L1032">wBlock 개별 갱신 ↗</a><a rel="noreferrer noopener" class="" href="https://adguard.com/en/blog/adguard-2-7-for-mac.html">Mac 업데이트 ↗</a><a rel="noreferrer noopener" class="" href="https://adguard.com/kb/adguard-for-windows/settings/app-settings/">Windows 업데이트 ↗</a><a rel="noreferrer noopener" class="" href="https://support.apple.com/ko-kr/118408">iOS 백그라운드 갱신 ↗</a><a rel="noreferrer noopener" class="" href="https://adguard.com/kb/ko/adguard-for-ios/features/dns-protection/">iOS DNS ↗</a><a rel="noreferrer noopener" class="" href="https://adguard.com/kb/general/extensions/">AdGuard 확장 지원 ↗</a><a href="https://adguard.com/kb/general/stealth-mode/#protect-against-dpi" target="_blank" class=""  rel="noreferrer noopener">AdGuard DPI 지원 범위 ↗</a><a href="https://adguard.com/kb/ko/adguard-for-windows/protection/tracking-protection/" target="_blank" class=""  rel="noreferrer noopener">Windows 추적 보호 · ESET ↗</a><a href="https://github.com/AdguardTeam/AdguardForWindows/issues/5309#issuecomment-2582754385" target="_blank" class=""  rel="noreferrer noopener">첫 패킷 확대와 조각 크기 ↗</a><a href="https://github.com/AdguardTeam/AdguardForWindows/issues/5448#issuecomment-2830140995" target="_blank" class=""  rel="noreferrer noopener">Windows 7.x 경로 ↗</a><a href="https://adguard.com/kb/ko/adguard-for-mac/solving-problems/advanced-settings/" target="_blank" class=""  rel="noreferrer noopener">Mac 고급 설정 ↗</a><a href="https://gall.dcinside.com/mgallery/board/view?id=adguard&amp;no=7607" target="_blank" class=""  rel="noreferrer noopener">Mac 검색어 · 국내 사용 사례 ↗</a><a href="https://github.com/AdguardTeam/CoreLibs/issues/1789#issuecomment-2027123151" target="_blank" class=""  rel="noreferrer noopener">AdGuard 개발자 설명 ↗</a><a href="https://github.com/AdguardTeam/ReportsWebApp/blob/master/docs/query-parameters-v3.md" target="_blank" class=""  rel="noreferrer noopener">설정 주소 v3 ↗</a><a href="https://github.com/AdguardTeam/ReportsWebApp/blob/master/docs/query-parameters-v4.md" target="_blank" class=""  rel="noreferrer noopener">설정 주소 v4 ↗</a><a href="https://github.com/AdguardTeam/AdguardForiOS/blob/v4.5.27.1060/AdguardExtension/AdguardApp/AppDelegate/URLScheme/URLSchemeParser.swift" target="_blank" class=""  rel="noreferrer noopener">iOS 앱 링크 ↗</a><a href="https://adguard.com/kb/adguard-for-mac/features/extensions/" target="_blank" class=""  rel="noreferrer noopener">Mac 내장 유저스크립트 ↗</a><a href="https://adguard.com/kb/adguard-for-windows/protection/extensions/" target="_blank" class=""  rel="noreferrer noopener">Windows 내장 유저스크립트 ↗</a><a href="https://github.com/0xCUB3/wBlock/issues/1237#issuecomment-7552896393" target="_blank" class=""  rel="noreferrer noopener">wBlock 개발자의 분리 방법 ↗</a><a href="https://apps.apple.com/kr/app/wblock-ad-blocker-for-safari/id6746388723" target="_blank" class=""  rel="noreferrer noopener">wBlock 한국 평가 ↗</a><a href="https://apps.apple.com/us/app/wblock-ad-blocker-for-safari/id6746388723" target="_blank" class=""  rel="noreferrer noopener">wBlock 미국 평가 ↗</a><a href="https://apps.apple.com/kr/app/userscripts/id1463298887" target="_blank" class=""  rel="noreferrer noopener">Userscripts 한국 평가 ↗</a><a href="https://apps.apple.com/us/app/userscripts/id1463298887" target="_blank" class=""  rel="noreferrer noopener">Userscripts 미국 평가 ↗</a><a href="https://github.com/quoid/userscripts/releases/tag/v4.8.4" target="_blank" class=""  rel="noreferrer noopener">Userscripts 자동 확인 변경 ↗</a><a href="https://github.com/quoid/userscripts/blob/v4.8.6/src/ext/action-popup/App.svelte#L305-L339" target="_blank" class=""  rel="noreferrer noopener">Userscripts 배포판 소스 ↗</a><a href="https://github.com/0xCUB3/wBlock/blob/4.0.1/wBlockCoreService/WebExtensionRequestHandler.swift#L596-L613" target="_blank" class=""  rel="noreferrer noopener">사이트별 스크립트 권한 ↗</a><a href="https://github.com/0xCUB3/wBlock/blob/4.0.1/wBlock/UserScriptManagerView.swift#L1837-L1889" target="_blank" class=""  rel="noreferrer noopener">wBlock URL 여러 개 가져오기 ↗</a><a href="https://github.com/yous/YousList" target="_blank" class=""  rel="noreferrer noopener">YousList ↗</a><a href="https://github.com/List-KR/adshield-defense" target="_blank" class=""  rel="noreferrer noopener">adShield Defense ↗</a><a href="https://github.com/List-KR/namuwiki-powerlink-blocker" target="_blank" class=""  rel="noreferrer noopener">나무위키 파워링크 차단기 ↗</a><a href="https://github.com/FilteringDev/NamuLink" target="_blank" class=""  rel="noreferrer noopener">NamuLink ↗</a><a href="https://github.com/FilteringDev/tinyShield#domain-group-subscription-guide-apple-safari-extension-only" target="_blank" class=""  rel="noreferrer noopener">tinyShield Safari 그룹판 ↗</a><a href="https://github.com/FilteringDev/tinyShield/blob/main/builder/source/build-grouped.ts" target="_blank" class=""  rel="noreferrer noopener">tinyShield 그룹 매핑 ↗</a><a href="https://github.com/AdguardTeam/AdguardForWindows/issues/9" target="_blank" class=""  rel="noreferrer noopener">Windows 제목 처리 명세 ↗</a><a href="https://github.com/AdguardTeam/AdguardForMac/issues/559" target="_blank" class=""  rel="noreferrer noopener">Mac 구독 주소 ↗</a><a href="https://github.com/AdguardTeam/AdguardForWindows/issues/4126" target="_blank" class=""  rel="noreferrer noopener">Windows 필터 구독 ↗</a><a href="https://adguard.com/kb/ko/adguard-for-mac/features/filters/" target="_blank" class=""  rel="noreferrer noopener">Mac 필터 설정 ↗</a><a href="https://adguard.com/kb/ko/adguard-for-windows/settings/app-settings/filter-editor/" target="_blank" class=""  rel="noreferrer noopener">Windows 필터 편집기 ↗</a><a href="https://adguard.com/kb/adguard-for-windows/protection/dns-protection/" target="_blank" class=""  rel="noreferrer noopener">Windows DNS ↗</a><a href="https://github.com/AdguardTeam/AdguardForiOS/blob/v4.5.27.1060/AdguardExtension/AdguardApp/Services/ImportSettings/ImportSettingsService.swift" target="_blank" class=""  rel="noreferrer noopener">iOS 보호 설정 적용 ↗</a><a href="https://github.com/List-KR/List-KR/blob/master/filterslists/filterslists.config.json" target="_blank" class=""  rel="noreferrer noopener">List-KR 원본 제목 ↗</a></div></details></div>
+<section class="card kei-resources" id="downloads" aria-labelledby="kei-heading">
+  <h2 id="kei-heading">관련 자료</h2>
+  <p>이 도구는 ZIP 없이 바로 쓸 수 있습니다. 아래 보조 자료는 원본 ZIP에 담긴 파일입니다. 데스크톱 바로가기는 ZIP에만 있습니다.</p>
+  <p class="notice">백업은 이 기기에서만 처리합니다. 원본 점검이나 설정 파일 생성을 요청할 때만 외부 CDN에서 자료를 가져옵니다. 설정을 적용하려면 앱에서 직접 승인하세요.</p>
+  <div class="kei-links">
+    <a href="downloads/AdGuard-CHZZK-Filter-Fix.zip" download>원본 · AdGuard-CHZZK-Filter-Fix.zip</a>
+    <a href="downloads/README.txt">사용 안내 · README.txt</a>
+  </div>
+  <h3>iPhone에서 앱이 열리지 않을 때</h3>
+  <p>PDF의 버튼을 누르거나 TXT에서 앱에 맞는 주소 한 줄을 복사해 Safari 주소창에 붙여 넣으세요.</p>
+  <div class="kei-links">
+    <a href="downloads/CHZZK-iOS-Fix.pdf">CHZZK-iOS-Fix.pdf</a>
+    <a href="downloads/CHZZK-iOS-Fix.txt">CHZZK-iOS-Fix.txt</a>
+    <a href="downloads/wBlock-Crackle-NamuLink.txt">wBlock-Crackle-NamuLink.txt</a>
+  </div>
+  <h3>데스크톱 임시 규칙 · Offline</h3>
+  <p>배포 서버 장애 때만 사용하세요. 한국어 웹 필터는 KO Standard와 List-KR 중 하나만 선택하고 DNS는 별도로 설정하세요. 같은 규칙의 원격판과 임시판을 함께 켜지 마세요. 복구되면 임시판을 끄고 원격 구독을 다시 켜세요.</p>
+  <div class="kei-links">
+    <a href="downloads/Offline/README.txt" download>임시 규칙 안내 · Offline/README.txt</a>
+    <a href="downloads/Offline/KO-Standard-Web.txt" download>KO-Standard-Web.txt</a>
+    <a href="downloads/Offline/List-KR-Web.txt" download>List-KR-Web.txt</a>
+    <a href="downloads/Offline/List-KR-DNS.txt" download>List-KR-DNS.txt</a>
+    <a href="downloads/Offline/Filters-GPL-3.0.txt" download>필터 라이선스 · Filters-GPL-3.0.txt</a>
+  </div>
+</section>
+<footer>개인용 설정 도구 · AdGuard 또는 wBlock의 공식 배포물이 아닙니다.<br>가져오기 주소와 설정 파일 구조를 검사했습니다. 실제 기기의 설치·통신사별 우회·광고 차단율은 검증하지 않았습니다.</footer></main>
+<div class="message" id="msg" role="status" aria-live="polite" hidden></div><script>'use strict';
+const el=id=>document.getElementById(id);
+const kit={"cr":{"name":"Crackle","url":"https://cdn.jsdelivr.net/npm/@filteringdev/crackle@latest/dist/crackle.user.js","host":"chzzk.naver.com"},"ko":[{"name":"tinyShield","url":"https://cdn.jsdelivr.net/npm/@filteringdev/tinyshield@latest/dist/tinyShield.user.js"},{"name":"NamuLink","url":"https://cdn.jsdelivr.net/npm/@filteringdev/namulink@latest/dist/NamuLink.user.js","host":"namu.wiki"}],"basic":[{"name":"adShield Defense","url":"https://cdn.jsdelivr.net/npm/@list-kr/adshield-defense@latest/dist/tinyShield.user.js"},{"name":"PowerLink Blocker","url":"https://raw.githubusercontent.com/List-KR/namuwiki-powerlink-blocker/refs/heads/main/namuwiki-powerlink-blocker.user.js"}],"groups":"https://cdn.jsdelivr.net/npm/@filteringdev/tinyshield@latest/dist/grouped/"};
+const official=kit.cr.url;
+const host='chzzk.naver.com',groupPath=kit.groups;
+const picks=()=>[kit.cr,...(el('ios-namu').checked?[kit.ko[1]]:[]),...(pickedGroup?[pickedGroup]:[])];
+const selectedURLs=()=>picks().map(c=>c.url).join('\n');
+const isMap=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const stringArray=x=>Array.isArray(x)&&x.every(v=>typeof v==='string');
+const lists=b=>[...b.filterSelections,...b.customFilterLists];
+const remote=(s,c)=>s.isLocal===false&&s.url===c.url;
+const unique=a=>[...new Set(a)];
+const hasDomain=(domain,parent)=>domain===parent||domain.endsWith('.'+parent);
+const validSite=s=>s.length<=253&&/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9-]{2,63}$/.test(s);
+let pickedGroup=null,groupNonce=0;
+function fail(s){throw new Error(s);}
+function readHeader(raw,c=kit.cr){
+  if(typeof raw!=='string'||raw.length<600||raw.length>6500000)fail('공식 유저스크립트의 크기를 확인하세요.');
+  const s=raw.replace(/^\uFEFF/,'');
+  const head=/^\/\/ ==UserScript==\r?\n([\s\S]{1,1400000}?)^\/\/ ==\/UserScript==[ \t]*\r?\n/m.exec(s);
+  if(!head||head.index!==0||s.slice(head[0].length).trim().length<200||s.indexOf('// ==UserScript==',1)!==-1)fail('정상적인 .user.js 파일을 찾지 못했습니다.');
+  const items=new Map();
+  for(const line of head[1].split(/\r?\n/)){
+    if(!line.trim()||/^\/\/\s*$/.test(line))continue;
+    const m=/^\/\/\s+@([^\s]+)\s+(.+?)\s*$/.exec(line);
+    if(!m||!/^(?:name|namespace|homepageURL|supportURL|updateURL|downloadURL|license|version|author|grant|connect|run-at|description(?::[a-zA-Z-]+)?|match)$/.test(m[1]))fail('공식 헤더 구조가 바뀌었습니다. wBlock의 URL 추가 메뉴를 이용하세요.');
+    items.set(m[1],[...(items.get(m[1])||[]),m[2]]);
+  }
+  function one(k){const l=items.get(k)||[];if(l.length!==1)fail('@'+k+' 메타데이터를 확인하세요.');return l[0];}
+  const matches=items.get('match')||[],grant=items.get('grant')||[],connect=items.get('connect')||[];
+  const namu=c.host==='namu.wiki',tiny=!!c.group;
+  const expected=namu?['*://namu.wiki/*']:['*://chzzk.naver.com/*','*://*.chzzk.naver.com/*'];
+  const eq=(list,want)=>list.length===want.length&&want.every(it=>list.includes(it));
+  const okScope=tiny?matches.every(m=>/^\*:\/\/(?:\*\.)?[a-zA-Z0-9.-]+\/\*$/.test(m))&&matches.some(m=>{
+    const domain=m.slice(4,-2);return domain.startsWith('*.')?c.host.endsWith('.'+domain.slice(2)):c.host===domain;
+  }):eq(matches,expected);
+  if(one('namespace')!=='https://github.com/FilteringDev/'+(tiny?'tinyShield':namu?'NamuLink':'crackle')||
+    one('name').toLowerCase()!==c.name.toLowerCase()||one('updateURL')!==c.url||one('downloadURL')!==c.url||
+    !eq(grant,namu?['unsafeWindow','GM.xmlHttpRequest']:['unsafeWindow'])||!eq(connect,namu?['self','namu.wiki']:[])||
+    one('run-at')!=='document-start'||!okScope||!/^\d+(?:[.\-+][\w.-]+)*$/.test(one('version'))||one('version')==='0.0.0')
+    fail(c.name+'의 배포 주소, 권한, 버전 또는 실행 범위를 확인할 수 없습니다. wBlock에서 공식 URL을 직접 추가하세요.');
+  return {name:one('name'),version:one('version'),description:one('description'),matches,grant,content:s,url:c.url};
+}
+async function officialText(url=official){
+ const controller=new AbortController(),end=setTimeout(()=>controller.abort(),20000);
+ try{
+   const res=await fetch(url,{method:'GET',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal});
+   if(!res.ok||res.url!==url)throw Error('http');
+   return await res.text();
+ }catch(_){fail('공식 CDN에 연결할 수 없습니다. wBlock에 URL을 붙여 넣거나 공식 파일 직접 선택을 이용하세요.');}
+ finally{clearTimeout(end);}
+}
+function chooseGroup(domain,db){
+ if(!validSite(domain)||[host,'namu.wiki'].some(s=>hasDomain(domain,s)||hasDomain(s,domain)))fail('치지직과 나무위키 이외의 대상 사이트 도메인을 입력하세요.');
+ const names=db?.DomainMapping;
+ if(!isMap(names)||!isMap(db.FileMapping))fail('그룹 목록 형식이 바뀌었습니다. 공식 디렉터리에서 직접 선택하세요.');
+ const parts=domain.split('.');
+ const hit=parts.slice(0,-1).map((_,i)=>parts.slice(i).join('.')).find(k=>Object.hasOwn(names,k));
+ const key=names[hit],info=db.FileMapping[key];
+ if(!hit||typeof key!=='string'||!/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(key)||info?.FileName!=='tinyShield-'+key+'.user.js'||!/^[a-fA-F0-9]{96}$/.test(info.SHA386))fail('일치하는 그룹을 확인하지 못했습니다. 공식 목록에서 파일의 @match를 확인하세요.');
+ return {name:'tinyShield for Safari and '+key,group:key,host:domain,url:groupPath+key[0]+'/'+info.FileName,sha:info.SHA386.toUpperCase()};
+}
+async function findGroup(domain){
+ const data=JSON.parse(await officialText(groupPath+'metadata.json'));
+ const c=chooseGroup(domain,data);
+ const content=await officialText(c.url);
+ const hash=await crypto.subtle.digest('SHA-384',new TextEncoder().encode(content));
+ if([...new Uint8Array(hash)].map(n=>n.toString(16).padStart(2,'0')).join('').toUpperCase()!==c.sha)fail('그룹 목록과 배포 파일이 일치하지 않습니다. 잠시 뒤 다시 시도하세요.');
+ c.meta=readHeader(content,c);
+ return c;
+}
+function checkBackup(b,choice=picks()){
+  if(!isMap(b)||b.version!==1||!/^4\./.test(b.appVersion||'')||
+    typeof b.createdAt!=='string'||!Number.isFinite(Date.parse(b.createdAt))||
+    !['filterSelections','customFilterLists','userScripts'].every(k=>Array.isArray(b[k]))||
+    !stringArray(b.whitelistedDomains)||!isMap(b.zapperRules)||!Object.values(b.zapperRules).every(stringArray)||
+    !['disabledZapperDomains','filterDisabledDomains','userScriptsDisabledSites','noAutoplayBlockedSites'].every(k=>b[k]==null||stringArray(b[k]))||
+    (b.regexRedirectRules!=null&&(!Array.isArray(b.regexRedirectRules)||b.regexRedirectRules.some(s=>!isMap(s)||typeof s.isEnabled!=='boolean')))||
+    !lists(b).every(l=>isMap(l)&&typeof l.url==='string'&&l.url&&typeof l.isSelected==='boolean')||
+    !b.userScripts.every(s=>isMap(s)&&typeof s.id==='string'&&typeof s.name==='string'&&typeof s.isEnabled==='boolean'&&typeof s.content==='string'))fail('이 iPhone의 wBlock 4에서 내보낸 원본 JSON을 선택하세요.');
+  if(!b.filterSelections.length)fail('내장 필터 정보가 비어 있습니다. 첫 설정을 마치고 wBlock에서 백업을 새로 내보내세요.');
+  for(const c of choice){
+    const sources=b.userScripts.filter(s=>remote(s,c));
+    if(sources.length>1)fail(c.name+' 공식 원격판이 여러 개 있습니다. 한 개만 남기고 다시 내보내세요.');
+    const prior=sources[0],scope=prior?.siteAccess;
+    if(scope?.onlySelectedSites&&(!stringArray(scope.hosts)||!scope.hosts.some(h=>hasDomain(c.host,h))))fail(c.name+'의 기존 사이트 허용 범위에서 대상 도메인이 빠져 있습니다. 앱에서 확인해 주세요.');
+    if(prior&&(prior.require?.length||prior.resource?.length))fail(c.name+' 이전 항목에 별도 리소스가 있습니다. 앱에서 확인하세요.');
+    if(!stringArray(prior?.disabledHosts||[]))fail('기존 사이트 예외를 확인하세요.');
+    const disabled=[...(prior?.disabledHosts||[]),...(b.userScriptsDisabledSites||[]),...b.whitelistedDomains];
+    if(disabled.some(h=>hasDomain(c.host,h.toLowerCase().trim().replace(/^\*?\.|\.$/g,''))))fail(c.host+'에 스크립트 실행을 막는 예외가 있습니다. 앱에서 전체 예외와 스크립트 예외를 확인하고 다시 내보내세요.');
+  }
+}
+function combine(b,choice,metas){
+  checkBackup(b,choice);
+  const off={updatesAutomatically:false,autoUpdateOptIn:false};
+  const scripts=b.userScripts.map(s=>({...s,isEnabled:false,...off}));
+  for(const c of choice){
+    const meta=metas.find(m=>m.url===c.url);
+    if(!meta)fail(c.name+' 원본을 확인할 수 없습니다.');
+    const i=scripts.findIndex(s=>remote(s,c)),prior=scripts[i];
+    const entry={id:prior?.id||uuid(),...meta,isEnabled:true,excludeMatches:[],includes:[],excludes:[],runAt:'document-start',injectInto:'auto',require:[],resource:[],resourceContents:{},noframes:false,isLocal:false,updateURL:c.url,downloadURL:c.url,updatesAutomatically:true,autoUpdateOptIn:true,disabledHosts:prior?.disabledHosts||[],siteAccess:{onlySelectedSites:true,hosts:[c.host]}};
+    if(prior?.category!=null)entry.category=prior.category;
+    if(i<0)scripts.push(entry);else scripts[i]=entry;
+  }
+  const filterOff=l=>({...l,isSelected:false,...off});
+  const backup={...b,filterSelections:b.filterSelections.map(filterOff),customFilterLists:b.customFilterLists.map(filterOff),
+    filterDisabledDomains:unique([...(b.filterDisabledDomains||[]),...choice.map(c=>c.host)]),
+    cosmeticFilteringEnabled:false,noAutoplayEnabled:false,noAutoplayBlockedSites:[],
+    disabledZapperDomains:unique([...(b.disabledZapperDomains||[]),...Object.keys(b.zapperRules)]),
+    regexRedirectRules:(b.regexRedirectRules||[]).map(r=>({...r,isEnabled:false})),
+    userScripts:scripts,autoUpdateEnabled:true,autoUpdateIntervalHours:6,autoUpdateFiltersDisabled:true,autoUpdateUserScriptsDisabled:false};
+  if(lists(backup).some(x=>x.isSelected)||scripts.filter(x=>x.isEnabled).length!==choice.length||unique(scripts.map(x=>x.id.toUpperCase())).length!==scripts.length)fail('중복되거나 잘못된 데이터가 있습니다. 새 백업으로 시도하세요.');
+  return backup;
+}
+
+function saveFile(name,data){
+  const a=document.createElement('a');
+  const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)+'\n'],{type:'application/json;charset=utf-8'}));
+  a.download=name;a.href=u;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
+}
+function uuid(){
+  if(crypto.randomUUID)return crypto.randomUUID().toUpperCase();
+  const b=crypto.getRandomValues(new Uint8Array(16));b[6]=(b[6]&15)|64;b[8]=(b[8]&63)|128;
+  return [...b].map((n,i)=>([4,6,8,10].includes(i)?'-':'')+n.toString(16).padStart(2,'0')).join('').toUpperCase();
+}
+function init(){
+ const input=el('wbfile'),gen=el('generate'),state=el('status'),localFile=el('local'),report=el('report'),domain=el('domain'),lookup=el('lookup'),result=el('found'),namu=el('ios-namu');
+ const status=(box,msg,style='notice')=>{box.className=style;box.textContent=msg;box.hidden=false;};
+ let checked=null,busy=false,serial=0;
+ function update(){
+   state.hidden=true;report.hidden=true;gen.disabled=true;
+   const choice=picks();
+   el('ios-cr').textContent=selectedURLs();
+   el('ios-script').textContent='wBlock Scripts · '+choice.map(c=>c.group?'tinyShield 그룹판':c.name).join(' + ');
+   el('list-route').textContent=choice.length>1?'Bulk URLs → Next → Add URLs':'Single URL → Next → Add';
+   el('selected').textContent=choice.map(c=>c.group?'tinyShield · '+c.host:c.name).join(' + ');
+   el('ios-wb-launch').textContent=choice.length+'개 주소 복사 후 wBlock 열기 ↗';
+   if(!checked||busy)return;
+   try{
+     const b=checked;
+     checkBackup(b,choice);
+     const active=lists(b).filter(l=>l.isSelected).length,other=b.userScripts.filter(s=>s.isEnabled&&!choice.some(c=>remote(s,c))).length;
+     const zap=Object.keys(b.zapperRules).filter(h=>!(b.disabledZapperDomains||[]).includes(h)).length;
+     const redir=(b.regexRedirectRules||[]).filter(r=>r.isEnabled).length;
+     const ready=!active&&!other&&!zap&&!redir&&choice.every(c=>{
+       const s=b.userScripts.find(x=>remote(x,c));
+       return s?.isEnabled&&s.updatesAutomatically&&s.autoUpdateOptIn&&s.siteAccess?.onlySelectedSites&&s.siteAccess.hosts?.length===1&&s.siteAccess.hosts[0]===c.host&&b.filterDisabledDomains?.includes(c.host);
+     })&&b.autoUpdateEnabled&&b.autoUpdateFiltersDisabled&&!b.autoUpdateUserScriptsDisabled&&!b.noAutoplayEnabled&&!b.noAutoplayBlockedSites?.length&&b.cosmeticFilteringEnabled===false&&b.autoUpdateIntervalHours===6;
+     status(report,'백업 v'+b.appVersion+' · 켜진 필터 '+active+'개 / 선택 외 스크립트 '+other+'개 / 요소 제거 사이트 '+zap+'개 / 리디렉션 '+redir+'개. '+(ready?'선택과 일치합니다. Safari 권한만 확인하세요.':'새 파일에서는 이들을 모두 끄고 위에서 선택한 '+choice.length+'개만 켭니다.'),ready?'ok':'notice');
+     gen.disabled=false;
+   }catch(e){status(report,e.message,'danger');}
+ }
+ function resetGroup(){
+   ++groupNonce;pickedGroup=null;lookup.disabled=false;result.hidden=true;el('remove').hidden=true;update();
+ }
+ domain.oninput=resetGroup;
+ namu.onchange=update;
+ el('remove').onclick=()=>{domain.value='';resetGroup();};
+ lookup.onclick=async()=>{
+   const d=domain.value.trim().toLowerCase().replace(/\.$/,'');
+   resetGroup();const token=groupNonce;
+   if(!validSite(d)||[host,'namu.wiki'].some(s=>hasDomain(d,s)||hasDomain(s,d))){status(result,'치지직과 나무위키 이외의 도메인만 입력하세요. 예를 들어 example.org처럼 입력합니다.','danger');return;}
+   lookup.disabled=true;gen.disabled=true;status(result,'배포 목록과 대상 파일의 권한을 확인합니다.');
+   try{
+     const group=await findGroup(d);if(token!==groupNonce)return;
+     pickedGroup=group;el('remove').hidden=false;
+     status(result,d+'용 '+group.group+' 그룹을 추가했습니다. 공식 배포 파일의 @match와 SHA-384를 확인했습니다.','ok');
+   }catch(_){if(token===groupNonce)status(result,'일치하는 배포 파일을 검증하지 못해 추가하지 않았습니다. 아래 그룹 목록에서 @match를 확인하고 직접 구독할 수 있습니다.','danger');}
+   finally{if(token===groupNonce){lookup.disabled=false;update();}}
+ };
+ input.onchange=async()=>{
+   const f=input.files[0],seq=++serial;checked=null;update();
+   if(!f)return;
+   try{
+     const raw=await f.text();if(seq!==serial)return;
+     checked=JSON.parse(raw.replace(/^\uFEFF/,''));
+     if(!checked)fail('올바른 백업이 아닙니다.');
+     update();
+   }catch(e){status(report,e instanceof SyntaxError?'올바른 JSON 백업을 선택하세요.':e.message,'danger');}
+ };
+ localFile.onchange=()=>{state.hidden=true;};
+ update();
+ gen.onclick=async()=>{
+   if(!checked||gen.disabled||lookup.disabled||busy)return;
+   const choice=picks(),controls=[input,gen,localFile,namu,lookup,domain,el('remove')];
+   busy=true;for(const c of controls)c.disabled=true;
+   try{
+     status(state,'선택한 공식 배포 파일의 실행 범위와 권한을 확인합니다.');
+     const local=[...localFile.files];
+     const metas=await Promise.all(choice.map(async c=>{
+       if(c.meta)return c.meta;
+       const file=local.find(f=>f.name.toLowerCase()===c.url.split('/').pop().toLowerCase());
+       const raw=file?await file.text():await officialText(c.url);
+       return readHeader(raw,c);
+     }));
+     const next=combine(checked,choice,metas);
+     saveFile('wBlock-iPhone-Scripts.json',next);
+     status(state,'저장 요청 완료 · 필터 0개 / '+metas.map(m=>m.name+' '+m.version).join(' · ')+' / 6시간마다 확인. 다운로드한 wBlock-iPhone-Scripts.json을 iPhone의 wBlock에서 복원하세요.','ok');
+   }catch(e){status(state,e.message,'danger');}
+   finally{busy=false;for(const c of controls)c.disabled=false;}
+ };
+}
+init();
+'use strict';
+const feeds={"list":{"short":"List-KR","title":"List-KR filters list (AdGuard)","url":"https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-AdGuard.txt","kind":"web","desktop":"adguard:subscribe?location=https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt&title=List-KR%20filters%20list%20%28AdGuard%29"},"ko":{"short":"KO 표준판","title":"filterslists-KO (AdGuard)","url":"https://cdn.jsdelivr.net/npm/@filteringdev/filterslists-ko@latest/dist/filterslist-AdGuard.txt","kind":"web","desktop":"adguard:subscribe?location=https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt&title=filterslists-KO%20%28AdGuard%29","premium":"adguard://subscribe?location=https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt&title=filterslists-KO%20%28AdGuard%29","pro":"adguard-pro://subscribe?location=https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt&title=filterslists-KO%20%28AdGuard%29"},"dns":{"short":"List-KR DNS","title":"List-KR DNS","url":"https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-DNS.txt","kind":"dns","premium":"adguard://apply_settings?json=%7B%22version%22%3A1%2C%22dns_filter_list%22%3A%5B%7B%22name%22%3A%22List-KR%20DNS%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%22%7D%5D%2C%22dns_filter_list_override%22%3Afalse%7D","pro":"adguard-pro://apply_settings?json=%7B%22version%22%3A1%2C%22dns_filter_list%22%3A%5B%7B%22name%22%3A%22List-KR%20DNS%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%22%7D%5D%2C%22dns_filter_list_override%22%3Afalse%7D"},"base":{"premium":"adguard://apply_settings?json=%7B%22version%22%3A1%2C%22dns_filter_list%22%3A%5B%7B%22name%22%3A%22AdGuard%20DNS%20filter%22%2C%22url%22%3A%22https%3A%2F%2Ffilters.adtidy.org%2Fdns%2Ffilter_1_ios.txt%22%7D%5D%2C%22dns_filter_list_override%22%3Afalse%7D","pro":"adguard-pro://apply_settings?json=%7B%22version%22%3A1%2C%22dns_filter_list%22%3A%5B%7B%22name%22%3A%22AdGuard%20DNS%20filter%22%2C%22url%22%3A%22https%3A%2F%2Ffilters.adtidy.org%2Fdns%2Ffilter_1_ios.txt%22%7D%5D%2C%22dns_filter_list_override%22%3Afalse%7D"}};
+function analyzeList(raw) {
+  if(typeof raw!=='string'||raw.length>24000000)return {kind:'large'};
+  const data=raw.replace(/^\uFEFF/,'').trim();
+  if(!data)return {kind:'empty'};
+  if(/^(?:<!doctype|<html|<\?xml|<head\b|<body\b|[{])|^\x50\x4B\x03\x04/i.test(data)||data.includes('\x00'))return {kind:'invalid'};
+  const lines=data.split(/\r\n?|\n/);
+  const title=(data.match(/^!\s*Title:\s*([^\r\n]+?)\s*$/im)||[])[1]||'';
+  let rules=0,web=0,network=0,urls=0,other=0,includes=0,chzzk=0;
+  for (let line of lines){
+    line=line.trim();
+    if(line.startsWith('!#include '))includes++;
+    if(!line||/^(?:!|\[Ad[Bb]lock|#(?:\s|$))/.test(line))continue;
+    if(/^(?:https?:\/\/|adguard(?:-pro)?:)\S+$/i.test(line)&&!line.includes('$')){urls++;continue;}
+    if(/(?:##|#@#|#\?#|#%#|#\$#|#\$\?#|#@%#|#@\$#)/.test(line)){web++;rules++;}
+    else if(/^(?:@@)?(?:\|\||\|https?:|\/|\*|[A-Za-z0-9_*-]+\.[a-z0-9-]{2,}|(?:0\.0\.0\.0|127\.0\.0\.1|::)\s+)/i.test(line)){rules++;network++;}
+    else {other++;continue;}
+    if(/chzzk\.naver\.com/i.test(line))chzzk++;
+  }
+  const info={title,rules,web,network,urls,includes,chzzk,other};
+  if(!rules)return {...info,kind:urls&&!other?'url':includes?'template':other?'unknown':'empty'};
+  if(rules<2)return {...info,kind:'few'};
+  return {...info,kind:'rules'};
+}
+function explainList(x){
+ const reasons={large:'내용이 너무 큽니다. 필터 한 개의 규칙 파일을 사용하세요.',invalid:'웹페이지나 앱 백업으로 보입니다. 필터 규칙 .txt를 선택하세요.',empty:'규칙을 찾지 못했습니다. 앱의 필터 업데이트 결과를 확인하세요.',url:'주소만 있고 규칙 본문이 없습니다. 전체를 내보낸 결과라면 웹 구독 또는 DNS 전용 화면에서 URL로 가져오세요.',template:'다른 파일을 참조하는 원본입니다. 배포용 dist 파일을 사용하세요.',unknown:'일반 필터 규칙을 판별하지 못했습니다. 필터 한 개의 본문인지 확인하세요.',few:'규칙 후보가 한 줄뿐입니다. 이 구성의 전체 목록으로 보기 어렵습니다.'};
+ if(x.kind!=='rules')return reasons[x.kind];
+ const family=x.web?'웹 규칙 포함':'네트워크 규칙 위주';
+ const label=/^https?:\/\//i.test(x.title)?'제목은 URL이지만 규칙 본문이 있습니다. ':x.title?'제목 '+x.title.slice(0,100)+' · ':'';
+ return label+family+' · 규칙 후보 '+x.rules.toLocaleString('ko-KR')+'줄'+(x.chzzk?' · 치지직 직접 언급 '+x.chzzk+'줄':'')+'.';
+}
+async function inspectFeed(feed){
+ try{
+   const content=await officialText(feed.url);
+   const stats=analyzeList(content);
+   if(stats.kind!=='rules')return feed.short+' — '+explainList(stats);
+   const enough=stats.rules>=20&&(feed.kind==='dns'?stats.network>=20&&stats.web===0:stats.web>0);
+   const named=stats.title.toLowerCase()===feed.title.toLowerCase();
+   return feed.short+' — '+(enough&&named?'예상 제목과 규칙 형식 확인. ':!enough?'규칙 수나 형식을 확인하세요. ':'제목이 예상과 다릅니다. ')+explainList(stats);
+ }catch(_){return feed.short+' — 이 브라우저에서 원본을 읽지 못했습니다. 파일 접근 제한이나 네트워크 문제일 수 있습니다. 앱에서 업데이트 결과를 확인하세요.';}
+}
+function repairRefresh(id,variant){
+ const ios=id==='ios',pro=variant==='pro',f=ios||variant==='native'?feeds.ko:feeds.list,by=k=>el(id+'-'+k);
+ by('subscribe').setAttribute('href',ios?pro?f.pro:f.premium:f.desktop);
+ by('subscribe').textContent=f.short+' 웹 구독 ↗';
+ by('canonical').textContent=f.title;
+ by('weburl').textContent=f.url;
+ if(ios)for(const [key,c] of [['dd',feeds.dns],['base-dd',feeds.base]])by(key).setAttribute('href',pro?c.pro:c.premium);
+ if(by('inspected').dataset.selected!==f.url)by('inspected').hidden=true;
+}
+function bindRecovery(){
+ for(const id of ['mac','win','ios']){
+   const by=k=>el(id+'-'+k),btn=by('inspect'),result=by('inspected'),area=by('excerpt'),source=by('listfile'),local=by('localresult');
+   btn.onclick=async()=>{
+     const f=by('weburl').textContent===feeds.ko.url?feeds.ko:feeds.list;
+     result.dataset.selected=f.url;result.hidden=false;btn.disabled=true;result.textContent='공식 웹·DNS 배포 파일을 읽고 있습니다.';
+     try{
+       const items=await Promise.all([inspectFeed(f),inspectFeed(feeds.dns)]);
+       result.textContent=items.join('\n\n')+'\n\n원본 배포 파일만 검사했습니다. 규칙 후보 수는 기기별로 적용된 규칙 수와 다릅니다.';
+       result.hidden=by('weburl').textContent!==f.url;
+     }finally{btn.disabled=false;}
+   };
+   const render=raw=>{
+     const stats=analyzeList(raw);
+     let note='';
+     if(stats.kind==='rules'){
+       if(stats.rules<20)note+=' 이 구성의 전체 목록치고는 규칙이 적습니다. 내보낸 범위를 확인하세요.';
+       if(stats.title===feeds.dns.url&&stats.web)note+=' DNS 목록에 웹 전용 규칙이 보입니다. 등록 위치와 주소를 대조하세요.';
+       if([feeds.ko.url,feeds.list.url].includes(stats.title)&&!stats.web)note+=' 웹 목록에 요소 숨김 규칙이 없습니다. 필터 전체를 내보냈는지 확인하세요.';
+       note+=' 활성화와 갱신 성공 여부는 앱에서 확인하세요.';
+     }
+     local.textContent=explainList(stats)+note;
+     local.className=stats.kind==='rules'?'notice':'danger';local.hidden=false;
+   };
+   let ticket=0;
+   source.onchange=async()=>{
+     const serial=++ticket,file=source.files[0];area.value='';local.hidden=true;if(!file)return;
+     try{if(file.size>24000000){render(null);return;}const raw=await file.text();if(serial===ticket)render(raw);}
+     catch(_){if(serial===ticket){local.className='danger';local.hidden=false;local.textContent='파일을 읽지 못했습니다. UTF-8 텍스트를 사용하세요.';}}
+   };
+   area.oninput=()=>{ticket++;source.value='';local.hidden=true;};
+   by('clear').onclick=()=>{ticket++;area.value='';source.value='';local.hidden=true;local.textContent='';};
+   by('verify').onclick=()=>{if(source.files.length&&!area.value)return source.onchange();render(area.value);};
+ }
+}
+
+
+function setupHub(){
+ const root=document.getElementById('profiles');
+ if(!root)return;
+ bindRecovery();
+ const by=id=>document.getElementById(id), all=(q,where=document)=>Array.from(where.querySelectorAll(q));
+ const tabs=all('[data-device]'), panes=all('article[data-pane]'), ids=panes.map(a=>a.id);
+ let current='',timeout;
+ const note=t=>{const n=by('msg');n.textContent=t;n.hidden=false;clearTimeout(timeout);timeout=setTimeout(()=>{n.hidden=true;},5800);};
+ const select=(id,focus=false)=>{
+   if(!ids.includes(id))return;
+   current=id;
+   by('builder').hidden=id!=='ios';
+   for(const tab of tabs){
+     const yes=tab.dataset.device===id;
+     tab.setAttribute('aria-selected',String(yes));
+     tab.tabIndex=yes?0:-1;
+     if(yes&&focus)tab.focus({preventScroll:true});
+   }
+   for(const pane of panes)pane.hidden=pane.id!==id;
+   refresh(id);
+ };
+ function tally(pane){
+   const tasks=all('input[data-task]',pane).filter(a=>!a.disabled);
+   const done=tasks.filter(a=>a.checked).length;
+   const counter=by(pane.id+'-meter');
+   counter.max=tasks.length;counter.value=done;
+   by(pane.id+'-number').textContent=done+' / '+tasks.length;
+   by(pane.id+'-done').hidden=done!==tasks.length;
+ }
+ function refresh(id,changed=false){
+   const ios=id==='ios',pane=by(id);
+   const variant=by(id+'-mode').value;
+   const dpi=!ios&&by(id+'-dpi').checked;
+   const alt=variant==='native';
+   const key=variant+(ios?'':dpi?'-on':'-off');
+   const cfg=by(id+'-route-'+key);
+   repairRefresh(id,variant);
+   by(id+'-launch').setAttribute('href',cfg.getAttribute('href'));
+   by(id+'-launch-label').textContent=ios?(variant==='pro'?'Pro 전체 설정 열기':'일반 앱 전체 설정 열기'):(dpi?'전체 설정 가져오기 · DPI 포함':'전체 설정 가져오기 · DPI 끔');
+   if(!ios){
+     const optional=alt?kit.ko:kit.basic;
+     const chosen=optional.filter((c,n)=>by(id+'-opt'+n).checked);
+     const allScripts=alt?[kit.cr,...chosen]:chosen;
+     for(const [n,c] of optional.entries()){
+       by(id+'-name'+n).textContent=c.name;
+       by(id+'-one'+n).setAttribute('href','adguard:userscript?location='+c.url);
+       by(id+'-one'+n).textContent=c.name+' ↗';
+     }
+     by(id+'-scope').textContent=alt?'tinyShield는 AdGuard용 전체판입니다. Crackle은 항상 함께 등록됩니다.':'adShield Defense는 모든 웹사이트에서 실행됩니다. 두 보조 스크립트의 주 지원 환경은 각각 iOS Userscripts와 Gecko입니다.';
+     const patchURL=u=>{
+        if(!chosen.length)return u;
+        const key=id==='mac'?'extensions':'extensions.value';
+        const parts=u.split('?');
+        const pairs=parts[1].split('&').filter(p=>!p.startsWith(key+'=')&&!p.startsWith('extensions.enabled='));
+        const value=allScripts.map(c=>c.name+' (script; url: '+c.url+')').join(',');
+        const escaped=value.split(',').map(v=>encodeURIComponent(v).replace(/[!'()*]/g,ch=>'%'+ch.charCodeAt(0).toString(16).toUpperCase())).join(',');
+        pairs.push('extensions.enabled='+(id==='mac'?'true':'1'),key+'='+escaped);
+        return parts[0]+'?'+pairs.join('&');
+     };
+     by(id+'-launch').setAttribute('href',patchURL(cfg.getAttribute('href')));
+     by(id+'-preview').setAttribute('href',patchURL(cfg.dataset.preview));
+     by(id+'-web').textContent=alt?'베이스 · 추적 보호 · KO 표준판':'베이스 · 추적 보호 · List-KR';
+     by(id+'-script').textContent=allScripts.length?'AdGuard 내장 · '+allScripts.map(c=>c.name).join(' + '):'추가 스크립트 없음';
+     by(id+'-update-note').hidden=!allScripts.length;
+     by(id+'-method').textContent=alt?'KO 표준판과 Crackle':'커뮤니티 List-KR';
+     by(id+'-packet').hidden=!dpi;
+     by(id+'-ptext').textContent=dpi?'DPI 보호 · 첫 패킷 옵션 확인':'DPI 보호 끄기 확인';
+     by(id+'-dpi-info').hidden=!dpi;
+     by(id+'-no-info').hidden=dpi;
+     by(id+'-native').hidden=variant!=='native';
+     by(id+'-warning').hidden=!alt;
+     by(id+'-basic').hidden=alt;
+     by(id+'-script-check').textContent=alt?'AdGuard에서만 Crackle 실행':'Crackle과 중복 웹 필터 끄기';
+     by(id+'-copy-packet').hidden=!dpi;
+   }else{
+     by('ios-dns').setAttribute('href',cfg.dataset.dns);
+     by('ios-url').textContent=cfg.getAttribute('href');
+   }
+   if(changed){
+     for(const box of all('input[data-task]',pane))box.checked=false;
+     by(id+'-return').hidden=true;
+     note('선택에 맞춰 설치 링크가 바뀌었습니다. 현재 기기의 확인 표시를 초기화했습니다.');
+   }
+   tally(pane);
+ }
+ tabs.forEach((t,i)=>{
+   t.addEventListener('click',evt=>{evt.preventDefault();select(t.dataset.device);});
+   t.addEventListener('keydown',evt=>{
+     const targets={ArrowRight:(i+1)%tabs.length,ArrowLeft:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1};
+     if(Object.hasOwn(targets,evt.key)){evt.preventDefault();select(tabs[targets[evt.key]].dataset.device,true);}
+   });
+ });
+ function sendCopy(text,good,bad){
+   const t=document.createElement('textarea');t.readOnly=true;t.value=text;
+   t.style.cssText='position:fixed;left:0;top:0;font-size:16px;opacity:0;width:1px;height:1px;';
+   document.body.appendChild(t);
+   let ok=false;
+   try{t.focus({preventScroll:true});t.select();t.setSelectionRange(0,text.length);ok=document.execCommand('copy');}catch(_){}
+   t.remove();
+   if(ok){note(good);return;}
+   try{navigator.clipboard.writeText(text).then(()=>note(good),()=>note(bad));}catch(_){note(bad);}
+ }
+ for(const pane of panes){
+   const id=pane.id;
+   by(id+'-mode').addEventListener('change',()=>{
+     if(id!=='ios')for(const k of [0,1])by(id+'-opt'+k).checked=false;
+     refresh(id,true);
+   });
+   if(id!=='ios')for(const k of [0,1])by(id+'-opt'+k).addEventListener('change',()=>refresh(id,true));
+   if(id!=='ios')by(id+'-dpi').addEventListener('change',()=>refresh(id,true));
+   for(const box of all('input[data-task]',pane))box.addEventListener('change',()=>tally(pane));
+   by(id+'-reset').addEventListener('click',()=>{
+     for(const box of all('input[data-task]',pane))box.checked=false;
+     by(id+'-return').hidden=true;tally(pane);note('표시만 초기화했습니다. 앱 설정은 유지됩니다.');
+   });
+   by(id+'-launch').addEventListener('click',()=>{
+     by(id+'-return').hidden=false;
+     if(id==='ios')sendCopy(selectedURLs(),'선택한 주소를 복사했습니다. AdGuard 승인 후 wBlock에 붙여 넣으세요.','아래 wBlock 단계에서 공식 주소를 직접 복사하세요.');
+   });
+ }
+ for(const b of all('[data-wb]'))b.addEventListener('click',()=>{
+   by(b.dataset.wb+'-hint').hidden=false;
+   sendCopy(selectedURLs(),'선택한 주소를 복사했습니다. wBlock의 URL 입력란에 붙여 넣으세요.','주소를 복사할 수 없습니다. 안내의 공식 주소를 직접 복사하세요.');
+ });
+ for(const b of all('[data-key]'))b.addEventListener('click',()=>{
+   sendCopy(by(b.dataset.key).textContent,'복사했습니다.','아래의 주소 또는 검색어를 직접 복사하세요.');
+ });
+ for(const b of all('[data-builder]'))b.addEventListener('click',ev=>{
+   ev.preventDefault();by('builder').open=true;by('builder').scrollIntoView({block:'start'});by('builder-title').focus({preventScroll:true});
+ });
+ const agent=navigator.userAgent||'';
+ const def=/iPad|iPhone|iPod/i.test(agent)||(/Mac/i.test(agent)&&navigator.maxTouchPoints>1)?'ios':/Windows/i.test(agent)?'win':'mac';
+ select(ids.includes(location.hash.slice(1))?location.hash.slice(1):def);
+ document.documentElement.classList.add('ready');
+}
+setupHub();
+</script></body></html>

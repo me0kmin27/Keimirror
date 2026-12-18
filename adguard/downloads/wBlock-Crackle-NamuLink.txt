@@ -1,0 +1,2 @@
+https://cdn.jsdelivr.net/npm/@filteringdev/crackle@latest/dist/crackle.user.js
+https://cdn.jsdelivr.net/npm/@filteringdev/namulink@latest/dist/NamuLink.user.js
