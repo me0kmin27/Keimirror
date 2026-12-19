@@ -94,6 +94,7 @@ for (const javaScriptEnabled of [true, false]) {
       await expect(page).toHaveURL('/adguard/');
       expect(context.pages()).toHaveLength(1);
       if (javaScriptEnabled) {
+        await page.locator('details#legacy > summary').click();
         await expect(page.getByRole('tablist')).toBeVisible();
       } else {
         await expect(page.locator('.tabs')).toBeHidden();

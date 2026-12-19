@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rot68YvigDQsUKLsKstObPtAliHi2E1vLNcbgQmNauM='; style-src 'unsafe-inline'; connect-src https://cdn.jsdelivr.net/npm/@filteringdev/crackle@latest/dist/crackle.user.js https://cdn.jsdelivr.net/npm/@filteringdev/namulink@latest/dist/NamuLink.user.js https://cdn.jsdelivr.net/npm/@filteringdev/tinyshield@latest/dist/grouped/ https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-AdGuard.txt https://cdn.jsdelivr.net/npm/@filteringdev/filterslists-ko@latest/dist/filterslist-AdGuard.txt https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-DNS.txt; form-action 'none'; base-uri 'none'">
-<title>치지직 웹 설정 · AdGuard</title><style>:root{color-scheme:light;--text:#102c36;--sub:#425d68;--line:#d9e5e7;--pale:#eff6f6;--b:#006956;--brand:#036c56;--bg:#f0f5f5;--card:#fff;--mint:#deF6ed}
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Rot68YvigDQsUKLsKstObPtAliHi2E1vLNcbgQmNauM=' 'sha256-DHjYDZ+q///bS7FzEBq6uo40COYHx+QwFMYMLICDFCI='; style-src 'unsafe-inline'; connect-src https://cdn.jsdelivr.net/npm/@filteringdev/crackle@latest/dist/crackle.user.js https://cdn.jsdelivr.net/npm/@filteringdev/namulink@latest/dist/NamuLink.user.js https://cdn.jsdelivr.net/npm/@filteringdev/tinyshield@latest/dist/grouped/ https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-AdGuard.txt https://cdn.jsdelivr.net/npm/@filteringdev/filterslists-ko@latest/dist/filterslist-AdGuard.txt https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-DNS.txt; form-action 'none'; base-uri 'none'">
+<title>AdGuard 한국어 필터 설정</title><style>:root{color-scheme:light;--text:#102c36;--sub:#425d68;--line:#d9e5e7;--pale:#eff6f6;--b:#006956;--brand:#036c56;--bg:#f0f5f5;--card:#fff;--mint:#deF6ed}
 *{box-sizing:border-box}body{margin:0;font:15px/1.67 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR",sans-serif;background:var(--bg);color:var(--sub);word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.015em}
 html{scroll-padding-top:16px}h1,h2,h3,p{margin:0}h1,h2,h3,summary,b,strong{color:var(--text)}h1,h2,h3{line-height:1.35;letter-spacing:-.04em}a{color:var(--b);font-weight:670;text-decoration-thickness:1px;text-underline-offset:4px}button,select,input{font:inherit;accent-color:var(--brand);max-width:100%}button,a,summary,select,label{cursor:pointer;touch-action:manipulation}
 button{color:var(--b);font-weight:680;background:none;padding:0;border:0}button:disabled{opacity:.48;cursor:default}a:focus-visible,summary:focus-visible,select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #da9224;outline-offset:4px}button:hover,a:hover{text-decoration:underline}
@@ -49,6 +49,22 @@ footer{margin:19px 0 32px;font-size:12px;text-align:center}.message{position:fix
 .kei-nav a,.kei-links a,.kei-file{display:inline-block;min-width:44px;min-height:44px;max-width:100%;padding-block:10px;overflow-wrap:anywhere;vertical-align:middle}
 .kei-nav a:focus-visible,.kei-links a:focus-visible,.kei-file:focus-visible{outline:3px solid var(--b);outline-offset:2px}
 @media(max-width:540px){.kei-nav span{order:1;width:100%}.kei-links a{width:100%}}
+#duo-head .hero{padding-block:14px 28px}#duo-head h1{margin:6px 0;font-size:clamp(22px,4vw,36px)}
+#duo{position:relative;margin-top:-16px;line-height:1.5}#duo :is(a,button,select,summary,label),#legacy>summary{min-height:44px;min-width:44px}
+#duo :is(a,button){display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:11px;background:var(--pale);text-decoration:none}
+#duo :is(a,button):hover{box-shadow:inset 0 0 0 2px var(--b)}
+#duo .duo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+#duo button[aria-pressed]{display:block;text-align:left;border:2px solid var(--line);font-size:17px}
+#duo button[aria-pressed=true]{background:var(--mint);border-color:var(--b)}#duo button[aria-pressed=true]::before{content:'✓ '}
+#duo small{display:block;color:var(--sub);font-size:14px;font-weight:500}
+#duo .duo-main{background:#006956;color:white;width:100%;font-size:17px;margin-block:5px}
+#duo .duo-actions{display:flex;gap:8px;flex-wrap:wrap;margin-block:8px}
+#duo label{display:block;color:var(--text);font-weight:650}#duo label.duo-check{display:flex;align-items:center;gap:10px}
+#duo input{width:21px;height:44px;margin:0;flex:none}#duo select{min-width:0;padding-right:6px}
+#duo .duo-item,#duo details,#legacy>summary{border-top:1px solid var(--line);padding-block:8px}
+#duo .duo-item{margin-top:10px}#duo textarea{width:100%;font-size:16px;word-break:break-all}#duo-status{color:var(--b);font-weight:650}
+#legacy .tabs{margin-top:12px}#legacy>summary{font-size:16px}
+@media(max-width:660px){#duo .duo-grid{grid-template-columns:minmax(0,1fr);gap:7px;margin:8px 0}#duo{padding:14px}#duo button[aria-pressed]{padding:7px 10px}#duo-head .hero{padding-top:8px}}
 </style><noscript><style>.js,.needs,.copy,.tabs,#builder{display:none!important}.hero{padding-bottom:24px}</style></noscript></head>
 <body>
 <nav class="wrap kei-nav" aria-label="미러 탐색">
@@ -56,9 +72,59 @@ footer{margin:19px 0 32px;font-size:12px;text-align:center}.message{position:fix
   <span lang="en">Setup tool in Korean only.</span>
   <a href="#downloads">관련 자료</a>
 </nav>
-<header><div class="wrap hero"><div class="mast"><div class="mark"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 2 3.5 5v6c0 5.1 4.1 9 8.5 11 4.4-2 8.5-5.9 8.5-11V5zM8.5 12l2.4 2.6 4.9-5.4"/></svg>CHZZK　/　WEB</div><time datetime="2026-12-18">2026.12.18</time></div>
-<h1>치지직 광고 차단 설정</h1><p>기존 필터를 먼저 점검하세요. 웹과 DNS는 AdGuard가 맡고 iPhone에서만 wBlock Scripts를 씁니다.</p><svg aria-hidden="true" class="art" viewBox="0 0 310 230" fill="none"><g stroke="#70dab5" stroke-width="1.3"><circle cx="150" cy="116" r="112" opacity=".12"/><circle cx="150" cy="116" r="84" opacity=".22"/><circle cx="150" cy="116" r="63" opacity=".28"/><path d="M39 116h40l10-14 10 36 14-57 11 39 14-10 11 5 19-26 9 42 10-16h83" opacity=".56"/></g><path d="M151 61l45 17v33q0 33-45 58-45-25-45-58V78z" fill="#153f45" stroke="#8beed1" stroke-width="2"/><path d="M140 91v40l32-20z" fill="#95fbd5"/><g fill="#94eccd"><circle cx="67" cy="103" r="4"/><circle cx="221" cy="71" r="4"/><circle cx="240" cy="115" r="3"/></g></svg></div></header>
-<main class="wrap" id="profiles"><nav class="tabs" role="tablist" aria-label="사용할 기기와 브라우저"><a role="tab" href="#mac" id="tab-mac" data-device="mac" aria-controls="mac" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10M2 13.5h20"/></svg><span>macOS<small>Safari</small></span></a><a role="tab" href="#win" id="tab-win" data-device="win" aria-controls="win" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M6 21h12M2 8h20"/><path d="M6 5.5h.1m2.9 0h.1"/></svg><span>Windows<small>Firefox</small></span></a><a role="tab" href="#ios" id="tab-ios" data-device="ios" aria-controls="ios" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 5h4m-3 14h2"/></svg><span>iOS<small>Safari</small></span></a></nav>
+<header id="duo-head"><div class="wrap hero"><div class="mark"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 2 3.5 5v6c0 5.1 4.1 9 8.5 11 4.4-2 8.5-5.9 8.5-11V5zM8.5 12l2.4 2.6 4.9-5.4"/></svg>한국어 웹 보호</div>
+<h1>AdGuard 한국어 필터 설정</h1></div></header>
+<main class="wrap" id="profiles">
+<section id="duo" class="card" aria-label="한국어 필터 직접 적용">
+  <div id="duo-static">사용자 정의 필터에 아래 웹 주소 중 하나만 등록하세요.
+    <p>A · List-KR</p><code id="duo-aweb">https://cdn.jsdelivr.net/npm/@list-kr/filterslists@latest/dist/filterslist-AdGuard.txt</code>
+    <p>B · filterslists-KO 표준</p><code id="duo-bweb">https://cdn.jsdelivr.net/npm/@filteringdev/filterslists-ko@latest/dist/filterslist-AdGuard.txt</code>
+    <p>B · Unified</p><code id="duo-buni">https://cdn.jsdelivr.net/npm/@filteringdev/filterslists-ko@latest/dist/filterslist-AdGuard-unified.txt</code>
+  </div>
+  <div id="duo-live" hidden>
+    <label>사용할 기기와 앱<select id="duo-device" autocomplete="off">
+      <option value="mac">Mac · AdGuard 정식 앱</option><option value="win">Windows · AdGuard 정식 앱</option>
+      <option value="ios">iOS·iPad · AdGuard Premium</option><option value="pro">iOS·iPad · AdGuard Pro</option>
+      <option value="android">Android · AdGuard</option><option value="browser">브라우저 확장 · Firefox / Chromium</option>
+      <option value="safari">Mac · Safari용 AdGuard Mini</option><option value="linux">Linux · AdGuard CLI</option>
+    </select></label>
+    <div class="duo-grid">
+      <button id="duo-a" aria-pressed="true">A · List-KR<small>adShield Defense · NamuWiki PowerLink Blocker</small></button>
+      <button id="duo-b" aria-pressed="false">B · filterslists-KO<small>tinyShield · NamuLink · 치지직용 crackle 선택</small></button>
+    </div>
+    <label class="duo-check" hidden><input type="checkbox" id="duo-unified">표준판 대신 Unified 사용</label>
+    <p id="duo-selection" aria-live="polite"></p>
+    <a id="duo-launch" class="duo-main"></a>
+    <div class="duo-actions">
+      <button id="duo-filter-copy">웹 필터 URL 복사</button><a id="duo-subscribe">필터만 추가</a>
+      <a id="duo-preview" target="_blank" rel="noopener noreferrer">공식 미리보기 ↗</a>
+    </div>
+    <p id="duo-path"></p>
+    <p class="notice"><b>먼저 설정을 백업하고 앱에서 권한을 확인한 뒤 승인하세요.</b> 현재 선택한 A/B 조합만 가져옵니다. 기존 목록이 대체되거나 URL이 다시 켜질 수 있으니 KO Classic(227)·YousList 등과 중복 없이 한국어 필터 하나만 켜세요. 신뢰 설정은 자동으로 켜지지 않습니다.</p>
+    <h3>유저스크립트 선택</h3>
+    <label>스크립트 관리자<select id="duo-runner" autocomplete="off"><option value="app">AdGuard 정식 앱 내장 확장</option><option value="external">별도 관리자</option></select></label>
+    <p class="fine">같은 스크립트는 한 곳에서만 사용하세요. wBlock Scripts는 Safari에서 유저스크립트를 실행합니다. Browser Assistant는 데스크톱 보호 제어용이며 스크립트 실행기가 아닙니다.</p>
+    <p id="duo-install" class="fine"></p>
+    <div id="duo-safari">
+      <p>wBlock Scripts는 Safari 유저스크립트 관리용입니다. URL을 복사해 Userscripts → + → URL에 각각 등록하고 사이트 권한을 확인한 뒤 Safari를 새로고침하세요.</p>
+      <a href="wblockapp://">wBlock 열기 (주소 전달 없음)</a>
+    </div>
+    <div id="duo-items"></div>
+    <button id="duo-scripts-copy">선택한 스크립트 URL 모두 복사</button>
+    <h3>DNS 필터 · 선택 사항</h3>
+    <p>웹 필터와 별개로 DNS 필터링을 지원하는 앱에만 직접 등록하세요. 이 설정은 DNS 서버나 DNS 필터를 바꾸지 않습니다.</p>
+    <p id="duo-playback">B에서 치지직 재생에 문제가 있으면 KO DNS 등록을 보류하세요.</p>
+    <button id="duo-dns-copy">DNS 필터 URL 복사</button>
+    <details><summary>적용 확인과 원래 설정으로 복구</summary>
+      <p>기본 베이스·추적 방지·URL 추적 제거·모바일 광고 필터와 방해 요소(쿠키·팝업·앱 배너) 필터를 필요에 맞게 켜고 검색광고 허용을 끄세요. 디시와 치지직에서 직접 확인하세요. 모든 광고의 차단을 보장하지 않습니다.</p>
+      <p>문제가 생기면 새 스크립트를 관리자에서 끄고 사이트 권한을 회수하세요. 추가한 웹·DNS 목록을 해제하거나 삭제한 뒤 기존 목록을 다시 켜거나 설정 백업을 복원하세요.</p>
+    </details>
+    <div id="duo-feedback"><p id="duo-status" role="status"></p><textarea id="duo-manual" aria-label="수동 복사용 URL" rows="5" readonly hidden></textarea></div>
+  </div>
+</section>
+<details id="legacy" open><summary>기존 치지직 광고 차단 설정 · 별도 도구</summary>
+<p class="danger">위의 일반 적용과 별개입니다. 기존 DNS와 DPI 설정도 변경될 수 있으니 먼저 백업하세요.</p>
+<nav class="tabs" role="tablist" aria-label="사용할 기기와 브라우저"><a role="tab" href="#mac" id="tab-mac" data-device="mac" aria-controls="mac" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10M2 13.5h20"/></svg><span>macOS<small>Safari</small></span></a><a role="tab" href="#win" id="tab-win" data-device="win" aria-controls="win" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="2"/><path d="M6 21h12M2 8h20"/><path d="M6 5.5h.1m2.9 0h.1"/></svg><span>Windows<small>Firefox</small></span></a><a role="tab" href="#ios" id="tab-ios" data-device="ios" aria-controls="ios" aria-selected="false"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M10 5h4m-3 14h2"/></svg><span>iOS<small>Safari</small></span></a></nav>
 <noscript><p class="danger">현재 미리보기에서는 앱별 바로가기만 사용할 수 있습니다. 설치한 브라우저에서 파일을 열면 옵션 변경, 복사, JSON 생성 기능이 활성화됩니다. iPhone은 동봉한 텍스트를 이용할 수 있습니다.</p><p><a href="https://reports.adguard.com/ko/settings/import.html?scheme_version=4&amp;product_type=win&amp;product_version=8.0.5&amp;regular_filters=2,3&amp;adblocking.enabled=1&amp;dns.enabled=1&amp;dns.regular_filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.dpi=0&amp;dns.filters_enabled=1" target="_blank" class=""  rel="noreferrer noopener">Windows · DPI 없이 가져오기</a>　<a href="adguard-pro://apply_settings?json=%7B%22version%22%3A1%2C%22cb_filter_default%22%3A%5B%7B%22id%22%3A2%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A3%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A11%2C%22enable%22%3Atrue%7D%2C%7B%22id%22%3A227%2C%22enable%22%3Afalse%7D%2C%7B%22id%22%3A244%2C%22enable%22%3Afalse%7D%5D%2C%22cb_filter_default_override%22%3Afalse%2C%22cb_filter_custom%22%3A%5B%7B%22name%22%3A%22filterslists-KO%20standard%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%22%7D%5D%2C%22cb_filter_custom_override%22%3Afalse%2C%22dns_server_id%22%3A30%2C%22dns_filter_list%22%3A%5B%7B%22name%22%3A%22AdGuard%20DNS%20filter%22%2C%22url%22%3A%22https%3A%2F%2Ffilters.adtidy.org%2Fdns%2Ffilter_1_ios.txt%22%7D%2C%7B%22name%22%3A%22List-KR%20DNS%22%2C%22url%22%3A%22https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%22%7D%5D%2C%22dns_filter_list_override%22%3Afalse%7D"  class=""  rel="noreferrer noopener">iOS · 별도 AdGuard Pro</a></p></noscript>
 <article data-pane="mac" role="tabpanel" aria-labelledby="tab-mac" id="mac"><a hidden id="mac-route-basic-on" href="adguard:import_user_configuration?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.enabled=true&amp;stealth.dpi=true&amp;dns.filters_enabled=true" data-preview="https://reports.adguard.com/ko/settings/import.html?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.enabled=true&amp;stealth.dpi=true&amp;dns.filters_enabled=true">basic on</a><a hidden id="mac-route-basic-off" href="adguard:import_user_configuration?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.dpi=false&amp;dns.filters_enabled=true" data-preview="https://reports.adguard.com/ko/settings/import.html?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=List-KR%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;stealth.dpi=false&amp;dns.filters_enabled=true">basic off</a><a hidden id="mac-route-native-on" href="adguard:import_user_configuration?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=filterslists-KO%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;extensions.enabled=true&amp;extensions=Crackle%20%28script%3B%20url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Fcrackle%40latest%2Fdist%2Fcrackle.user.js%29&amp;stealth.enabled=true&amp;stealth.dpi=true&amp;dns.filters_enabled=true" data-preview="https://reports.adguard.com/ko/settings/import.html?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=filterslists-KO%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;extensions.enabled=true&amp;extensions=Crackle%20%28script%3B%20url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Fcrackle%40latest%2Fdist%2Fcrackle.user.js%29&amp;stealth.enabled=true&amp;stealth.dpi=true&amp;dns.filters_enabled=true">native on</a><a hidden id="mac-route-native-off" href="adguard:import_user_configuration?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=filterslists-KO%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;extensions.enabled=true&amp;extensions=Crackle%20%28script%3B%20url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Fcrackle%40latest%2Fdist%2Fcrackle.user.js%29&amp;stealth.dpi=false&amp;dns.filters_enabled=true" data-preview="https://reports.adguard.com/ko/settings/import.html?scheme_version=3&amp;product_type=mac&amp;product_version=2.20.4&amp;filters=2.3&amp;adblocking.enabled=true&amp;dns.enabled=true&amp;dns.filters=1&amp;custom_filters=filterslists-KO%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Ffilterslists-ko%40latest%2Fdist%2Ffilterslist-AdGuard.txt%29&amp;dns.servers=https%3A%2F%2Funfiltered.adguard-dns.com%2Fdns-query&amp;dns.custom_filters=List-KR%20DNS%20%28url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40list-kr%2Ffilterslists%40latest%2Fdist%2Ffilterslist-DNS.txt%29&amp;extensions.enabled=true&amp;extensions=Crackle%20%28script%3B%20url%3A%20https%3A%2F%2Fcdn.jsdelivr.net%2Fnpm%2F%40filteringdev%2Fcrackle%40latest%2Fdist%2Fcrackle.user.js%29&amp;stealth.dpi=false&amp;dns.filters_enabled=true">native off</a><div class="cols">
  <section class="card"><div class="k">01　/　필터 확인 및 설치</div><div class="head"><h2>Mac용 AdGuard</h2><span class="badge">Safari</span></div>
@@ -231,6 +297,7 @@ footer{margin:19px 0 32px;font-size:12px;text-align:center}.message{position:fix
 <details><summary>한국어 필터 선택 근거</summary><p><b>List-KR</b>은 치지직의 광고 상태 조회와 일부 터널 요청을 차단합니다. 정식 데스크톱 앱에서는 일부 광고 응답을 비우고 특정 미디어 요청에 짧은 대체 영상을 돌려줍니다. 12월 17일 한국 시각에 병합된 #1160은 차단 감지를 일으키던 네이버 공통 규칙과 배너를 수정했습니다. 개발자의 재생 확인은 로그아웃 상태의 AdGuard MV3 확장 라이브·다시보기 각 한 건이며, 중간 광고는 규칙만 확인했습니다.</p><p><b>filterslists-KO 표준판과 Crackle</b>은 iOS에서 역할을 나눕니다. KO는 치지직에 한해 네이버 광고 요청 세 경로에 예외를 두고, Crackle은 인식하는 응답의 광고 정보를 바꿉니다. 이 예외는 데스크톱 정식 앱에는 적용되지 않습니다. List-KR이 먼저 요청을 막거나 응답을 비우면 Crackle이 처리할 원문이 없을 수 있습니다. 세 조합을 같은 조건에서 실측한 순위는 아닙니다.</p><p><b>YousList</b>의 치지직 명시 규칙은 종료 배너 숨김에 집중합니다. 다른 두 목록에 중복 등록하지 않습니다. DNS는 도메인만 구분합니다. naver.com, pstatic.net, veta.naver.com을 통째로 막는 규칙은 추가하지 마세요.</p></details>
 <details><summary>필터별 보조 스크립트 선택 기준</summary><p>List-KR에서 안내하는 adShield Defense는 광고 재삽입을 막고 PowerLink Blocker는 나무위키를 대상으로 합니다. filterslists-KO가 안내하는 tinyShield와 NamuLink도 각각 같은 목적입니다. 한 사이트에 같은 역할의 두 스크립트를 함께 설치하지 마세요.</p><p>데스크톱에서 해당 웹 필터를 고른 뒤 필요한 두 항목을 각각 선택할 수 있습니다. adShield Defense는 iOS Userscripts, PowerLink Blocker는 Gecko를 우선 지원하므로 AdGuard 내장 경로는 호환성을 확인하세요. iPhone은 KO용 주소만 제시합니다. Safari 확장에서 tinyShield는 사이트별 그룹판만 사용합니다.</p><p>YousList의 공식 안내에는 전용 유저스크립트가 없습니다. 치지직을 우선해 기본 구성에서 뺐습니다. 하단 기술 문서에서 각 제작자의 설치 안내를 볼 수 있습니다.</p></details>
 <details><summary>원본 규칙과 기술 문서</summary><div class="sources"><a rel="noreferrer noopener" class="" href="https://github.com/List-KR/List-KR">List-KR 공식 구독 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/List-KR/List-KR/blob/0a090665d8ceb723923731d15d81242747770a32/filterslists/adblocking/filters-share/specific_URL.txt#L140-L147">광고 상태 및 터널 요청 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/List-KR/List-KR/blob/0a090665d8ceb723923731d15d81242747770a32/filterslists/adblocking/filters-AG/antiadblock.txt#L182-L197">데스크톱 응답 대체 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/List-KR/List-KR/pull/1160">치지직 테스트 #1160 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/List-KR/List-KR/blob/0a090665d8ceb723923731d15d81242747770a32/filterslists/filterslists.config.json#L44-L52">List-KR DNS 제외 목록 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/FilteringDev/filterslists-KO">KO 버전 비교 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/FilteringDev/filterslists-KO/blob/67ca4d1a1c84db1b7ee7b60d020ff8f64fc67780/filterslists/antiadblockplus/filters-AG/antiadblock.txt#L1-L8">KO의 iOS 예외 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/FilteringDev/crackle">Crackle 작동 및 주의사항 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/FilteringDev/crackle/blob/main/builder/source/build.ts">Crackle 갱신 주소 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/0xCUB3/wBlock">wBlock 자동 업데이트 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/0xCUB3/wBlock/blob/4.0.1/wBlock/BackupManager.swift">wBlock 가져오기 형식 ↗</a><a rel="noreferrer noopener" class="" href="https://github.com/0xCUB3/wBlock/blob/4.0.1/wBlockCoreService/ProtobufDataManager.swift#L976-L1032">wBlock 개별 갱신 ↗</a><a rel="noreferrer noopener" class="" href="https://adguard.com/en/blog/adguard-2-7-for-mac.html">Mac 업데이트 ↗</a><a rel="noreferrer noopener" class="" href="https://adguard.com/kb/adguard-for-windows/settings/app-settings/">Windows 업데이트 ↗</a><a rel="noreferrer noopener" class="" href="https://support.apple.com/ko-kr/118408">iOS 백그라운드 갱신 ↗</a><a rel="noreferrer noopener" class="" href="https://adguard.com/kb/ko/adguard-for-ios/features/dns-protection/">iOS DNS ↗</a><a rel="noreferrer noopener" class="" href="https://adguard.com/kb/general/extensions/">AdGuard 확장 지원 ↗</a><a href="https://adguard.com/kb/general/stealth-mode/#protect-against-dpi" target="_blank" class=""  rel="noreferrer noopener">AdGuard DPI 지원 범위 ↗</a><a href="https://adguard.com/kb/ko/adguard-for-windows/protection/tracking-protection/" target="_blank" class=""  rel="noreferrer noopener">Windows 추적 보호 · ESET ↗</a><a href="https://github.com/AdguardTeam/AdguardForWindows/issues/5309#issuecomment-2582754385" target="_blank" class=""  rel="noreferrer noopener">첫 패킷 확대와 조각 크기 ↗</a><a href="https://github.com/AdguardTeam/AdguardForWindows/issues/5448#issuecomment-2830140995" target="_blank" class=""  rel="noreferrer noopener">Windows 7.x 경로 ↗</a><a href="https://adguard.com/kb/ko/adguard-for-mac/solving-problems/advanced-settings/" target="_blank" class=""  rel="noreferrer noopener">Mac 고급 설정 ↗</a><a href="https://gall.dcinside.com/mgallery/board/view?id=adguard&amp;no=7607" target="_blank" class=""  rel="noreferrer noopener">Mac 검색어 · 국내 사용 사례 ↗</a><a href="https://github.com/AdguardTeam/CoreLibs/issues/1789#issuecomment-2027123151" target="_blank" class=""  rel="noreferrer noopener">AdGuard 개발자 설명 ↗</a><a href="https://github.com/AdguardTeam/ReportsWebApp/blob/master/docs/query-parameters-v3.md" target="_blank" class=""  rel="noreferrer noopener">설정 주소 v3 ↗</a><a href="https://github.com/AdguardTeam/ReportsWebApp/blob/master/docs/query-parameters-v4.md" target="_blank" class=""  rel="noreferrer noopener">설정 주소 v4 ↗</a><a href="https://github.com/AdguardTeam/AdguardForiOS/blob/v4.5.27.1060/AdguardExtension/AdguardApp/AppDelegate/URLScheme/URLSchemeParser.swift" target="_blank" class=""  rel="noreferrer noopener">iOS 앱 링크 ↗</a><a href="https://adguard.com/kb/adguard-for-mac/features/extensions/" target="_blank" class=""  rel="noreferrer noopener">Mac 내장 유저스크립트 ↗</a><a href="https://adguard.com/kb/adguard-for-windows/protection/extensions/" target="_blank" class=""  rel="noreferrer noopener">Windows 내장 유저스크립트 ↗</a><a href="https://github.com/0xCUB3/wBlock/issues/1237#issuecomment-7552896393" target="_blank" class=""  rel="noreferrer noopener">wBlock 개발자의 분리 방법 ↗</a><a href="https://apps.apple.com/kr/app/wblock-ad-blocker-for-safari/id6746388723" target="_blank" class=""  rel="noreferrer noopener">wBlock 한국 평가 ↗</a><a href="https://apps.apple.com/us/app/wblock-ad-blocker-for-safari/id6746388723" target="_blank" class=""  rel="noreferrer noopener">wBlock 미국 평가 ↗</a><a href="https://apps.apple.com/kr/app/userscripts/id1463298887" target="_blank" class=""  rel="noreferrer noopener">Userscripts 한국 평가 ↗</a><a href="https://apps.apple.com/us/app/userscripts/id1463298887" target="_blank" class=""  rel="noreferrer noopener">Userscripts 미국 평가 ↗</a><a href="https://github.com/quoid/userscripts/releases/tag/v4.8.4" target="_blank" class=""  rel="noreferrer noopener">Userscripts 자동 확인 변경 ↗</a><a href="https://github.com/quoid/userscripts/blob/v4.8.6/src/ext/action-popup/App.svelte#L305-L339" target="_blank" class=""  rel="noreferrer noopener">Userscripts 배포판 소스 ↗</a><a href="https://github.com/0xCUB3/wBlock/blob/4.0.1/wBlockCoreService/WebExtensionRequestHandler.swift#L596-L613" target="_blank" class=""  rel="noreferrer noopener">사이트별 스크립트 권한 ↗</a><a href="https://github.com/0xCUB3/wBlock/blob/4.0.1/wBlock/UserScriptManagerView.swift#L1837-L1889" target="_blank" class=""  rel="noreferrer noopener">wBlock URL 여러 개 가져오기 ↗</a><a href="https://github.com/yous/YousList" target="_blank" class=""  rel="noreferrer noopener">YousList ↗</a><a href="https://github.com/List-KR/adshield-defense" target="_blank" class=""  rel="noreferrer noopener">adShield Defense ↗</a><a href="https://github.com/List-KR/namuwiki-powerlink-blocker" target="_blank" class=""  rel="noreferrer noopener">나무위키 파워링크 차단기 ↗</a><a href="https://github.com/FilteringDev/NamuLink" target="_blank" class=""  rel="noreferrer noopener">NamuLink ↗</a><a href="https://github.com/FilteringDev/tinyShield#domain-group-subscription-guide-apple-safari-extension-only" target="_blank" class=""  rel="noreferrer noopener">tinyShield Safari 그룹판 ↗</a><a href="https://github.com/FilteringDev/tinyShield/blob/main/builder/source/build-grouped.ts" target="_blank" class=""  rel="noreferrer noopener">tinyShield 그룹 매핑 ↗</a><a href="https://github.com/AdguardTeam/AdguardForWindows/issues/9" target="_blank" class=""  rel="noreferrer noopener">Windows 제목 처리 명세 ↗</a><a href="https://github.com/AdguardTeam/AdguardForMac/issues/559" target="_blank" class=""  rel="noreferrer noopener">Mac 구독 주소 ↗</a><a href="https://github.com/AdguardTeam/AdguardForWindows/issues/4126" target="_blank" class=""  rel="noreferrer noopener">Windows 필터 구독 ↗</a><a href="https://adguard.com/kb/ko/adguard-for-mac/features/filters/" target="_blank" class=""  rel="noreferrer noopener">Mac 필터 설정 ↗</a><a href="https://adguard.com/kb/ko/adguard-for-windows/settings/app-settings/filter-editor/" target="_blank" class=""  rel="noreferrer noopener">Windows 필터 편집기 ↗</a><a href="https://adguard.com/kb/adguard-for-windows/protection/dns-protection/" target="_blank" class=""  rel="noreferrer noopener">Windows DNS ↗</a><a href="https://github.com/AdguardTeam/AdguardForiOS/blob/v4.5.27.1060/AdguardExtension/AdguardApp/Services/ImportSettings/ImportSettingsService.swift" target="_blank" class=""  rel="noreferrer noopener">iOS 보호 설정 적용 ↗</a><a href="https://github.com/List-KR/List-KR/blob/master/filterslists/filterslists.config.json" target="_blank" class=""  rel="noreferrer noopener">List-KR 원본 제목 ↗</a></div></details></div>
+</details>
 <section class="card kei-resources" id="downloads" aria-labelledby="kei-heading">
   <h2 id="kei-heading">관련 자료</h2>
   <p>이 도구는 ZIP 없이 바로 쓸 수 있습니다. 아래 보조 자료는 원본 ZIP에 담긴 파일입니다. 데스크톱 바로가기는 ZIP에만 있습니다.</p>
@@ -685,4 +752,211 @@ function setupHub(){
  document.documentElement.classList.add('ready');
 }
 setupHub();
+</script>
+<script>
+(() => {
+  'use strict';
+  const legacy = document.getElementById('legacy');
+  const deepLink = () => ['#mac','#win','#ios'].includes(location.hash);
+  legacy.open = deepLink();
+  window.addEventListener('hashchange', () => {
+    if (!deepLink()) return;
+    legacy.open = true;
+    document.getElementById('tab-' + location.hash.slice(1)).click();
+  });
+
+  const get = key => document.getElementById('duo-' + key);
+  const device = get('device'), runner = get('runner'), unified = get('unified');
+  const cdn = 'https://cdn.jsdelivr.net/npm/';
+  const dev = cdn + '@filteringdev/';
+  const tiny = dev + 'tinyshield@latest/dist/';
+  const scripts = {
+    a1: ['adShield Defense', cdn + '@list-kr/adshield-defense@latest/dist/tinyShield.user.js', '모든 사이트 접근 · iOS Userscripts 우선 지원'],
+    a2: ['NamuWiki PowerLink Blocker', 'https://github.com/List-KR/namuwiki-powerlink-blocker/raw/refs/heads/main/namuwiki-powerlink-blocker.user.js', '나무위키 · Gecko 우선 지원, Chrome MV3 호환성 주의'],
+    b3: ['tinyShield', tiny + 'tinyShield.user.js', '전체판 · 광범위한 사이트 접근과 unsafeWindow 권한'],
+    b2: ['NamuLink', dev + 'namulink@latest/dist/NamuLink.user.js', '나무위키 · unsafeWindow 및 외부 요청 권한'],
+    b1: ['crackle', dev + 'crackle@latest/dist/crackle.user.js', '치지직 웹 전용 · unsafeWindow 사용 · 계정 제재·제한 위험이 있습니다. 직접 선택한 경우에만 설치하세요.']
+  };
+  const domains = ['brandbrief.co.kr','capress.kr','dailian.co.kr','dogdrip.net','edaily.co.kr',
+    'etoday.co.kr','etoland.co.kr','hotplacehunter.co.kr','interfootball.co.kr','inven.co.kr',
+    'iusm.co.kr','joongdo.co.kr','meeco.kr','mlbpark.donga.com','mydaily.co.kr','reportera.co.kr','tenasia.co.kr'];
+  const iosPath = 'iOS·iPad의 Premium 또는 Pro에서 Safari만 보호합니다. 열리지 않으면 보호 → Safari 보호 → 필터 → 사용자 정의에 URL을 등록하세요.';
+  const paths = {
+    mac: '열리지 않으면 설정 → 필터 왼쪽 아래 + → URL 입력 → 체크로 필터를 켜세요.',
+    win: '열리지 않으면 보호 → 광고 차단 → 필터 편집기에서 웹 필터 URL을 추가하세요.',
+    ios: iosPath, pro: iosPath,
+    android: '설정 → 필터링 → 필터 → 사용자 정의 필터 → 필터 추가에서 URL을 등록하세요. 사용자 필터와 유저스크립트는 유료판이 필요합니다. 스크립트는 설정 → 확장 메뉴에서 추가하세요.',
+    browser: '독립 AdGuard 확장용입니다. 클릭이나 키보드로 구독이 열리지 않거나 다른 앱이 열리면 웹 필터 URL을 복사해 Firefox·Chromium 확장 설정 → 필터 → 사용자 정의에 등록하세요. 스크립트는 Violentmonkey 등 별도 관리자에 추가하세요.',
+    safari: 'Mac용 AdGuard Mini는 Safari 전용입니다. 정식 앱 설정 대신 Mini → 필터 → 사용자 정의에 URL을 등록하세요.',
+    linux: '터미널에서 adguard-cli filters --help와 adguard-cli userscripts --help로 각각 URL 등록 방법을 확인하세요.'
+  };
+  const sharedPreset = () => location.hash === '#filterslists-ko' ? 'b' : location.hash === '#list-kr' ? 'a' : null;
+  let preset = sharedPreset() || 'a', keys = [], revision = 0;
+  const desktop = () => ['mac','win'].includes(device.value);
+  const safari = () => ['ios','pro','safari'].includes(device.value) || runner.value === 'wblock';
+
+  function clearFeedback() {
+    revision++;
+    get('status').textContent = '';
+    get('manual').hidden = true;
+    get('manual').value = '';
+    get('live').append(get('feedback'));
+  }
+  function bindCopy(key, text) {
+    const button = get(key);
+    button.disabled = !text;
+    button.onclick = async () => {
+      clearFeedback();
+      const current = revision;
+      (button.closest('.duo-actions') || button).after(get('feedback'));
+      try {
+        await navigator.clipboard.writeText(text);
+        if (current === revision) get('status').textContent = 'URL을 복사했습니다.';
+      } catch {
+        if (current !== revision) return;
+        get('status').textContent = '자동 복사 실패 · 아래 주소를 선택해 직접 복사하세요.';
+        const field = get('manual');
+        field.value = text;
+        field.hidden = false;
+        field.focus();
+        field.select();
+      }
+    };
+  }
+  function link(key, url) {
+    const anchor = get(key);
+    anchor.hidden = !url;
+    if (url) anchor.href = url;
+    else anchor.removeAttribute('href');
+  }
+  function setLinks(name, url, included) {
+    const d = device.value, win = d === 'win', android = d === 'android';
+    const ios = d === 'ios' || d === 'pro';
+    const scheme = ios ? (d === 'pro' ? 'adguard-pro://' : 'adguard://') : 'adguard:';
+    const encode = encodeURIComponent;
+    let launch = '', preview = '';
+    if (desktop() || android) {
+      const version = android ? '4.16.3' : win ? '8.0.5' : '2.20.5';
+      let query = `scheme_version=${win ? 4 : 3}&product_type=${android ? 'and' : d}&product_version=${version}`;
+      query += '&custom_filters=' + encode(`${name} (url: ${url})`);
+      if (included.length) {
+        const entries = included.map(item => encode(`${item.name} (script; url: ${item.url})`));
+        query += (win ? '&extensions.enabled=1&extensions.value=' : '&extensions.enabled=true&extensions=') + entries.join(',');
+      }
+      const report = 'https://reports.adguard.com/ko/settings/import.html?' + query;
+      launch = android ? report : 'adguard:import_user_configuration?' + query;
+      if (!android) preview = report;
+    } else if (ios) {
+      const settings = {version:1, cb_filter_custom:[{name,url}], cb_filter_custom_override:false};
+      launch = scheme + 'apply_settings?json=' + encode(JSON.stringify(settings));
+    }
+    const action = get('launch');
+    action.textContent = android ? '공식 가져오기에서 필터 검토 ↗' : ios ? 'Safari 필터 추가' : 'AdGuard에서 설정 열기';
+    if (android) {
+      action.target = '_blank';
+      action.rel = 'noopener noreferrer';
+    } else {
+      action.removeAttribute('target');
+      action.removeAttribute('rel');
+    }
+    link('launch', launch);
+    link('preview', preview);
+    get('subscribe').textContent = d === 'browser' ? '필터 구독 열기' : '필터만 추가';
+    link('subscribe', (desktop() || ios || d === 'browser') && `${scheme}subscribe?location=${encode(url)}&title=${encode(name)}`);
+    get('filter-copy').classList.toggle('duo-main', !launch);
+  }
+
+  function refresh() {
+    clearFeedback();
+    const selected = [];
+    for (const key of keys) {
+      const [name, full] = scripts[key];
+      let url = get(key).checked ? full : '';
+      if (key === 'b3' && safari()) {
+        const domain = get('domain');
+        domain.parentElement.hidden = domain.disabled = !get(key).checked;
+        const host = domain.value;
+        url = url && domains.includes(host) ? `${tiny}grouped/${host[0]}/tinyShield-${host}.user.js` : '';
+      }
+      link('open-' + key, url);
+      get('copy-' + key).hidden = !url;
+      bindCopy('copy-' + key, url);
+      if (url) selected.push({name,url});
+    }
+    const name = preset === 'a' ? 'List-KR' : unified.checked ? 'filterslists-KO Unified' : 'filterslists-KO';
+    const url = get(unified.checked ? 'buni' : preset + 'web').textContent;
+    const included = desktop() && runner.value === 'app' ? selected : [];
+    get('selection').textContent = `${name} · ` + (included.length ?
+      `스크립트 ${included.length}개 포함: ${included.map(item => item.name).join(', ')}` : '웹 필터만 적용');
+    get('install').textContent = !selected.length ? '설치할 스크립트가 없습니다.' :
+      included.length ? '누락된 항목만 앱의 확장 메뉴에서 URL로 추가하세요.' :
+      safari() && preset === 'a' ? 'A는 Safari용 Userscripts를 권장합니다. 사이트 접근을 허용한 뒤 새로고침하세요.' :
+      '필터와 별도로 각 주소를 열거나 관리자에 URL로 추가한 뒤 설치를 확인하세요.';
+    setLinks(name, url, included);
+    bindCopy('filter-copy', url);
+    bindCopy('dns-copy', url.replace('filterslist-AdGuard', 'filterslist-DNS'));
+    bindCopy('scripts-copy', selected.map(item => item.url).join('\n'));
+  }
+
+  function resetScripts() {
+    clearFeedback();
+    const b = preset === 'b';
+    get('a').setAttribute('aria-pressed', String(!b));
+    get('b').setAttribute('aria-pressed', String(b));
+    unified.parentElement.hidden = !b;
+    runner.parentElement.hidden = !desktop();
+    get('path').textContent = paths[device.value];
+    get('playback').hidden = !b;
+    get('safari').hidden = !safari() || !b;
+
+    keys = b ? ['b3','b2','b1'] : ['a1','a2'];
+    // Only fixed catalog entries are used to build these controls.
+    get('items').innerHTML = keys.map(key => {
+      const [name, , note] = scripts[key];
+      const grouped = key === 'b3' && safari();
+      return `<div class="duo-item">
+        <label class="duo-check"><input id="duo-${key}" type="checkbox" autocomplete="off" ${key === 'b1' ? '' : 'checked'}>${name}</label>
+        ${grouped ? `<p>내장 tinyShield와 전체판을 먼저 끄세요 (unsafeWindow). 도메인 미선택 시 tinyShield는 복사에서 제외됩니다. 도메인을 선택해야 복사에 포함됩니다.</p>
+          <label>Safari 그룹판<select id="duo-domain" autocomplete="off"><option value="">도메인 미선택</option></select></label>` :
+          `<p class="${key === 'b1' ? 'danger' : ''}">${note}</p>`}
+        <div class="duo-actions"><a id="duo-open-${key}" target="_blank" rel="noopener noreferrer">${name} 열기 ↗</a>
+        <button id="duo-copy-${key}" aria-label="${name} URL 복사">URL 복사</button></div></div>`;
+    }).join('');
+    if (b && safari()) {
+      const domain = get('domain');
+      for (const host of domains) domain.add(new Option(host, host));
+      domain.onchange = () => { get('b1').checked = false; };
+    }
+    refresh();
+  }
+  function changeDevice() {
+    runner.length = 2;
+    if (device.value === 'mac') runner.add(new Option('Safari · wBlock Scripts', 'wblock'));
+    runner.value = desktop() ? 'app' : 'external';
+    unified.checked = false;
+    resetScripts();
+  }
+  function selectPreset(key) {
+    preset = key;
+    unified.checked = false;
+    resetScripts();
+  }
+  for (const key of ['a','b']) get(key).onclick = () => {
+    if (preset !== key) selectPreset(key);
+  };
+  window.addEventListener('hashchange', () => {
+    const key = sharedPreset();
+    if (key) selectPreset(key);
+  });
+  const ua = navigator.userAgent || '';
+  device.value = /Android/i.test(ua) ? 'android' :
+    /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'ios' :
+    /\bWindows\b/i.test(ua) ? 'win' : 'mac';
+  device.onchange = changeDevice;
+  runner.onchange = unified.onchange = resetScripts;
+  get('items').onchange = refresh;
+  changeDevice();
+  get('static').hidden = true;
+  get('live').hidden = false;
+})();
 </script></body></html>
